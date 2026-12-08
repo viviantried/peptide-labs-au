@@ -736,7 +736,7 @@
                 <strong><span>5x</span> 10mg retatrutide</strong>
               </div>
               <div class="buyer-card__purchase-item">
-                <img src="/images/ghk-cu.jpg" width="64" height="64" loading="lazy" decoding="async" alt="GHK-Cu 50 mg product listing photo">
+                <img src="/images/ghk-cu-framed-v2.png" width="64" height="64" loading="lazy" decoding="async" alt="GHK-Cu 50 mg product listing photo">
                 <strong><span>5x</span> 50mg ghkcu</strong>
               </div>
             </div>
@@ -769,7 +769,7 @@
                 <strong>10mg retatrutide</strong>
               </div>
               <div class="buyer-card__purchase-item">
-                <img src="/images/ghk-cu.jpg" width="64" height="64" loading="lazy" decoding="async" alt="GHK-Cu 50 mg product listing photo">
+                <img src="/images/ghk-cu-framed-v2.png" width="64" height="64" loading="lazy" decoding="async" alt="GHK-Cu 50 mg product listing photo">
                 <strong>50mg ghkcu</strong>
               </div>
               <div class="buyer-card__purchase-item">
@@ -961,14 +961,15 @@
     <div class="container">
       <div class="collection-filter-bar">
         <div class="collection-filter-count" id="shopFilterCount">Showing <strong>14 products</strong> · All categories</div>
-        <div class="collection-filters">
-          <button class="filter-btn active" data-filter="all" onclick="filterProducts('all',this)">All</button>
-          <button class="filter-btn" data-filter="metabolic" onclick="filterProducts('metabolic',this)">Metabolic</button>
-          <button class="filter-btn" data-filter="recovery" onclick="filterProducts('recovery',this)">Recovery Research</button>
-          <button class="filter-btn" data-filter="cognitive" onclick="filterProducts('cognitive',this)">Cognitive Research</button>
-          <button class="filter-btn" data-filter="gh" onclick="filterProducts('gh',this)">GH Peptides</button>
-          <button class="filter-btn" data-filter="cellular" onclick="filterProducts('cellular',this)">Cellular Health</button>
-          <button class="filter-btn" data-filter="accessories" onclick="filterProducts('accessories',this)">Accessories</button>
+        <div class="collection-filters" aria-label="Research categories">
+          <button class="filter-btn active" data-filter="all" data-label="All" aria-pressed="true" onclick="filterProducts('all',this)">All <span class="filter-count"></span></button>
+          <button class="filter-btn" data-filter="metabolic" data-label="Metabolic" aria-pressed="false" onclick="filterProducts('metabolic',this)">Metabolic <span class="filter-count"></span></button>
+          <button class="filter-btn" data-filter="gh" data-label="Hormone" aria-pressed="false" onclick="filterProducts('gh',this)">Hormone <span class="filter-count"></span></button>
+          <button class="filter-btn" data-filter="recovery" data-label="Repair" aria-pressed="false" onclick="filterProducts('recovery',this)">Repair <span class="filter-count"></span></button>
+          <button class="filter-btn" data-filter="skin" data-label="Skin" aria-pressed="false" onclick="filterProducts('skin',this)">Skin <span class="filter-count"></span></button>
+          <button class="filter-btn" data-filter="cognitive" data-label="Brain" aria-pressed="false" onclick="filterProducts('cognitive',this)">Brain <span class="filter-count"></span></button>
+          <button class="filter-btn" data-filter="cellular" data-label="Longevity" aria-pressed="false" onclick="filterProducts('cellular',this)">Longevity <span class="filter-count"></span></button>
+          <button class="filter-btn" data-filter="accessories" data-label="Supplies" aria-pressed="false" onclick="filterProducts('accessories',this)">Supplies <span class="filter-count"></span></button>
         </div>
       </div>
       <div class="products-grid" id="shopGrid"></div>
@@ -1337,10 +1338,10 @@
         <div class="footer__links">
           <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Research Catalog</a>
           <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Metabolic</a>
-          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Recovery Peptides</a>
-          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Cognitive Research</a>
-          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">GH Peptides</a>
-          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Cellular Health</a>
+          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Repair</a>
+          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Brain</a>
+          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Hormone</a>
+          <a class="footer__link" href="/shop" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shop');return false;">Longevity</a>
         </div>
       </div>
       <div>
@@ -1384,7 +1385,7 @@
     <header class="mix-bundle-header">
       <div class="mix-bundle-kicker">MIX &amp; MATCH · 25% OFF</div>
       <h2 id="mixBundleTitle">Build your 10-vial set</h2>
-      <p>Choose any 10 available research vials, including repeats.</p>
+      <p>Choose any 10 available research vials and strengths, including repeats.</p>
       <div class="mix-bundle-progress"><strong id="mixBundleCount" role="status" aria-live="polite" aria-atomic="true">0 of 10 selected</strong><span id="mixBundleRemaining">Choose 10 vials</span></div>
       <div class="mix-bundle-track" id="mixBundleProgressbar" role="progressbar" aria-label="10-vial set progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="mixBundleFill"></span></div>
     </header>
@@ -1443,7 +1444,7 @@ if (!researchAgreementAccepted) {
 // ============================================================
 const PRODUCTS = [
   { id:'PL-001', name:'Retatrutide', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-001'].price, category:'metabolic', variantGroup:'retatrutide', img:'/images/retatrutide.jpg', purity:'≥99% Purity', badge:'Best Seller', badgeHot:true, desc:'Retatrutide is a tri-agonist research compound supplied for laboratory study. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Supplier-listed MS'], specs:[['CAS Number','2382367-33-9'],['Molecular Weight','~4814 Da'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
-  { id:'PL-012', name:'GHK-Cu', size:'50mg', price:CheckoutPricing.PRODUCT_MAP['PL-012'].price, category:'cellular', img:'/images/ghk-cu.jpg', purity:'≥99% Purity', badge:'Popular', badgeHot:false, desc:'GHK-Cu (Copper Peptide) is a naturally occurring tripeptide research compound. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','49557-75-7'],['Molecular Formula','C₁₄H₂₃CuN₆O₄'],['Molecular Weight','403.91 g/mol'],['Appearance','Blue-green powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','50mg per vial'],['Lot documentation','Request from support']] },
+  { id:'PL-012', name:'GHK-Cu', size:'50mg', price:CheckoutPricing.PRODUCT_MAP['PL-012'].price, category:'skin', img:'/images/ghk-cu-framed-v2.png', purity:'≥99% Purity', badge:'Popular', badgeHot:false, desc:'GHK-Cu (Copper Peptide) is a naturally occurring tripeptide research compound. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','49557-75-7'],['Molecular Formula','C₁₄H₂₃CuN₆O₄'],['Molecular Weight','403.91 g/mol'],['Appearance','Blue-green powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','50mg per vial'],['Lot documentation','Request from support']] },
   { id:'PL-018', name:'Retatrutide', size:'5mg', price:CheckoutPricing.PRODUCT_MAP['PL-018'].price, category:'metabolic', variantGroup:'retatrutide', hidden:true, img:'/images/retatrutide-5mg.png', purity:'≥99% Purity', badge:'Best Seller', badgeHot:true, desc:'Retatrutide is a tri-agonist research compound supplied for laboratory study. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Supplier-listed MS'], specs:[['CAS Number','2382367-33-9'],['Molecular Weight','~4814 Da'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','5mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
   { id:'PL-019', name:'Retatrutide', size:'20mg', price:CheckoutPricing.PRODUCT_MAP['PL-019'].price, category:'metabolic', variantGroup:'retatrutide', variantListing:true, img:'/images/retatrutide-20mg.png', purity:'≥99% Purity', badge:'', badgeHot:false, illustrative:true, desc:'Retatrutide is a tri-agonist research compound supplied for laboratory study. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Supplier-listed MS'], specs:[['CAS Number','2382367-33-9'],['Molecular Weight','~4814 Da'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','20mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
   { id:'PL-002', name:'BPC-157', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-002'].price, category:'recovery', img:'/images/bpc-157.jpg', purity:'≥99% Purity', badge:'Popular', badgeHot:false, desc:'BPC-157 (Body Protection Compound 157) is a synthetic pentadecapeptide supplied for laboratory research. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','137525-51-0'],['Molecular Formula','C₆₂H₉₈N₁₆O₂₂'],['Molecular Weight','1419.55 g/mol'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
@@ -1452,8 +1453,8 @@ const PRODUCTS = [
   { id:'PL-005', name:'Semax', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-005'].price, category:'cognitive', img:'/images/semax.jpg', purity:'≥99% Purity', badge:'In Stock', badgeHot:false, desc:'Semax is a synthetic heptapeptide research compound for laboratory analysis. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','80714-61-0'],['Molecular Formula','C₃₇H₅₁N₉O₁₀S'],['Molecular Weight','813.93 g/mol'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
   { id:'PL-006', name:'Selank', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-006'].price, category:'cognitive', img:'/images/selank.jpg', purity:'≥99% Purity', badge:'In Stock', badgeHot:false, desc:'Selank is a synthetic heptapeptide research compound. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','129954-34-3'],['Molecular Formula','C₃₃H₅₇N₁₁O₉'],['Molecular Weight','751.88 g/mol'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
   { id:'PL-007', name:'Deep Sleep Inducing Peptide', size:'5mg', price:CheckoutPricing.PRODUCT_MAP['PL-007'].price, category:'cognitive', img:'/images/dsip.jpg', purity:'≥98% Purity', badge:'In Stock', badgeHot:false, desc:'DSIP (Delta Sleep-Inducing Peptide) is a nonapeptide research compound supplied for laboratory study. Request documentation matching the product and lot number.', tags:['≥98% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['Common Name','DSIP'],['CAS Number','62568-57-4'],['Molecular Formula','C₃₅H₄₈N₁₀O₁₅'],['Molecular Weight','848.82 g/mol'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥98%'],['Quantity','5mg per vial'],['Lot documentation','Request from support']] },
-  { id:'PL-008', name:'Melanotan-2', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-008'].price, category:'cognitive', img:'/images/melanotan-2.jpg', purity:'≥99% Purity', badge:'In Stock', badgeHot:false, desc:'Melanotan-2 (MT-2) is a synthetic melanocortin analogue research compound. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','121062-08-6'],['Molecular Formula','C₅₀H₆₉N₁₅O₉'],['Molecular Weight','1024.19 g/mol'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
-  { id:'PL-009', name:'Melanotan-1', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-009'].price, category:'cognitive', img:'/images/melanotan-1.jpg', purity:'≥99% Purity', badge:'In Stock', badgeHot:false, desc:'Melanotan-1 (MT-1 / Afamelanotide) is a synthetic melanocortin research compound supplied for laboratory analysis.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','75921-69-6'],['Molecular Weight','~1646 Da'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
+  { id:'PL-008', name:'Melanotan-2', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-008'].price, category:'skin', img:'/images/melanotan-2.jpg', purity:'≥99% Purity', badge:'In Stock', badgeHot:false, desc:'Melanotan-2 (MT-2) is a synthetic melanocortin analogue research compound. Request documentation matching the product and lot number.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','121062-08-6'],['Molecular Formula','C₅₀H₆₉N₁₅O₉'],['Molecular Weight','1024.19 g/mol'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
+  { id:'PL-009', name:'Melanotan-1', size:'10mg', price:CheckoutPricing.PRODUCT_MAP['PL-009'].price, category:'skin', img:'/images/melanotan-1.jpg', purity:'≥99% Purity', badge:'In Stock', badgeHot:false, desc:'Melanotan-1 (MT-1 / Afamelanotide) is a synthetic melanocortin research compound supplied for laboratory analysis.', tags:['≥99% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','75921-69-6'],['Molecular Weight','~1646 Da'],['Appearance','White lyophilised powder'],['Supplier-listed purity (HPLC)','≥99%'],['Quantity','10mg per vial'],['Supplier-listed testing','HPLC / Mass Spectrometry'],['Lot documentation','Request from support']] },
   { id:'PL-011', name:'NAD+', size:'500mg', price:CheckoutPricing.PRODUCT_MAP['PL-011'].price, category:'cellular', img:'/images/nad-plus.jpg', purity:'≥98% Purity', badge:'In Stock', badgeHot:false, desc:'NAD+ (Nicotinamide Adenine Dinucleotide) is a coenzyme research compound for cellular biology laboratory study.', tags:['≥98% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','53-84-9'],['Molecular Formula','C₂₁H₂₇N₇O₁₄P₂'],['Molecular Weight','663.43 g/mol'],['Appearance','White to off-white powder'],['Supplier-listed purity (HPLC)','≥98%'],['Quantity','500mg per vial'],['Lot documentation','Request from support']] },
   { id:'PL-013', name:'Glutathione', size:'1500mg', price:CheckoutPricing.PRODUCT_MAP['PL-013'].price, category:'cellular', img:'/images/glutathione-robust-vial.png', purity:'≥98% Purity', badge:'In Stock', badgeHot:false, desc:'Glutathione (GSH) is a tripeptide antioxidant research compound for laboratory cellular biology study. Request documentation matching the product and lot number.', tags:['≥98% Purity','Supplier-listed HPLC','Request lot documentation'], specs:[['CAS Number','70-18-8'],['Molecular Formula','C₁₀H₁₇N₃O₆S'],['Molecular Weight','307.32 g/mol'],['Appearance','White powder'],['Supplier-listed purity (HPLC)','≥98%'],['Quantity','1500mg per vial'],['Lot documentation','Request from support']] },
   { id:'PL-014', name:'BAC Water', size:'10ml', price:CheckoutPricing.PRODUCT_MAP['PL-014'].price, category:'accessories', variantGroup:'bac-water', img:'/images/bac-water.jpg', purity:'Pharmaceutical Grade', badge:'Accessory', badgeHot:false, desc:'Bacteriostatic Water (0.9% benzyl alcohol) for laboratory reconstitution of lyophilised research compounds.', tags:['0.9% Benzyl Alcohol','10ml vial','Lab Grade'], specs:[['Type','Bacteriostatic Water'],['Benzyl Alcohol','0.9%'],['Volume','10ml'],['Container','Multi-dose vial'],['Use','Laboratory reconstitution only']] },
@@ -2714,7 +2715,7 @@ function getReservedQty(productId) {
 function bundleContentsLabel(selections) {
   return selections.map(selection => {
     const product = PRODUCTS.find(p => p.id === selection.id);
-    return `${product?.name || selection.id} × ${selection.qty}`;
+    return `${product?.name || selection.id}${product?.size ? ' ' + product.size : ''} × ${selection.qty}`;
   }).join(' · ');
 }
 function openMixBundleBuilder() {
@@ -2736,6 +2737,7 @@ function closeMixBundleBuilder() {
 function changeMixBundleSelection(productId, delta, trigger) {
   const selected = Object.values(mixBundleSelections).reduce((sum, qty) => sum + qty, 0);
   const current = mixBundleSelections[productId] || 0;
+  if (!CheckoutPricing.isMixEligible(productId) || (delta > 0 && restocking[productId] === true)) return;
   if (delta > 0 && (selected >= 10 || current + getReservedQty(productId) >= getStock(productId))) return;
   if (delta < 0 && current === 0) return;
   const next = current + delta;
@@ -2751,7 +2753,7 @@ function changeMixBundleSelection(productId, delta, trigger) {
   });
 }
 function changeMixBundlePage(delta) {
-  const products = PRODUCTS.filter(product => product.category !== 'accessories' && !product.hidden && !product.variantListing);
+  const products = catalogueProducts(PRODUCTS.filter(product => CheckoutPricing.isMixEligible(product.id)));
   const pageCount = Math.max(1, Math.ceil(products.length / 6));
   mixBundlePage = Math.max(0, Math.min(pageCount - 1, mixBundlePage + delta));
   renderMixBundleBuilder();
@@ -2773,7 +2775,7 @@ function renderMixBundleBuilder() {
   add.textContent = selected === 10
     ? `Add set to cart — ${fmtPrice(price)}`
     : `Select ${10 - selected} more vial${10 - selected === 1 ? '' : 's'}`;
-  const products = PRODUCTS.filter(product => product.category !== 'accessories' && !product.hidden && !product.variantListing);
+  const products = catalogueProducts(PRODUCTS.filter(product => CheckoutPricing.isMixEligible(product.id)));
   const pageSize = mixBundleCompactQuery.matches ? 6 : products.length;
   const pageCount = Math.max(1, Math.ceil(products.length / pageSize));
   mixBundlePage = Math.min(mixBundlePage, pageCount - 1);
@@ -2790,7 +2792,7 @@ function renderMixBundleBuilder() {
     const unavailable = restocking[product.id] === true || available === 0;
     return `<div class="mix-bundle-option${qty ? ' mix-bundle-option--selected' : ''}${unavailable ? ' mix-bundle-option--oos' : ''}" role="listitem">
       <img src="${product.img}" alt="" loading="lazy"><div class="mix-bundle-option__info"><strong>${product.name}</strong><span>${product.size} · ${fmtPrice(product.price)} each</span>${unavailable ? '<small>Restocking soon</small>' : ''}</div>
-      <div class="mix-bundle-qty"><button type="button" data-mix-product="${product.id}" data-mix-change="-1" onclick="changeMixBundleSelection('${product.id}',-1,this)" aria-label="Remove one ${product.name}" ${qty === 0 ? 'disabled' : ''}>−</button><output aria-label="${product.name} quantity">${qty}</output><button type="button" data-mix-product="${product.id}" data-mix-change="1" onclick="changeMixBundleSelection('${product.id}',1,this)" aria-label="Add one ${product.name}" ${unavailable || selected === 10 || qty >= available ? 'disabled' : ''}>+</button></div>
+      <div class="mix-bundle-qty"><button type="button" data-mix-product="${product.id}" data-mix-change="-1" onclick="changeMixBundleSelection('${product.id}',-1,this)" aria-label="Remove one ${product.name} ${product.size}" ${qty === 0 ? 'disabled' : ''}>−</button><output aria-label="${product.name} ${product.size} quantity">${qty}</output><button type="button" data-mix-product="${product.id}" data-mix-change="1" onclick="changeMixBundleSelection('${product.id}',1,this)" aria-label="Add one ${product.name} ${product.size}" ${unavailable || selected === 10 || qty >= available ? 'disabled' : ''}>+</button></div>
     </div>`;
   }).join('');
 }
@@ -3133,6 +3135,11 @@ function handleHeroSearch(event) {
   if (event.key === 'Escape') document.getElementById('heroSearchResults').hidden = true;
 }
 
+function vialPhotoAttributes(p) {
+  if (p.kind === 'kit' || p.kind === 'syringes') return '';
+  const scale = CheckoutPricing.PRODUCT_MAP[p.id]?.imageScale || 1;
+  return ` data-vial-photo style="--vial-scale:${scale}"`;
+}
 function makeCard(p, mini) {
   const options = p.variantListing ? [p] : getProductOptions(p);
   const hasOptions = p.kind === 'syringes' || options.length > 1;
@@ -3150,9 +3157,9 @@ function makeCard(p, mini) {
     : 'product-card__badge';
   return `<div class="product-card${oos ? ' product-card--oos' : ''}" onclick="viewProduct('${p.id}')">
     <div class="product-card__img">
-      <span class="${badgeClass}">${badgeLabel}</span>
+      ${badgeLabel ? `<span class="${badgeClass}">${badgeLabel}</span>` : ''}
       ${p.img
-        ? `<img class="product-card__photo" src="${p.img}" alt="${p.name}" loading="${mini ? 'eager' : 'lazy'}" decoding="async">`
+        ? `<img class="product-card__photo"${vialPhotoAttributes(p)} src="${p.img}" alt="${p.name}" loading="${mini ? 'eager' : 'lazy'}" decoding="async">`
         : `<div class="product-vial-svg">${makeVialSVG(p)}</div>`}
     </div>
     <div class="product-card__body">
@@ -3171,7 +3178,7 @@ function makeCard(p, mini) {
 function makeMixBundleCard(eager = false) {
   return `<div class="product-card mix-bundle-card" onclick="openMixBundleBuilder()">
     <div class="product-card__img mix-bundle-card__img"><span class="product-card__badge mix-bundle-card__badge">BUILD A SET</span><img class="product-card__photo" src="/images/hero-peptide-vials-soft-green.jpg" alt="Research vials for a mix and match set" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></div>
-    <div class="product-card__body"><button type="button" class="product-card__name product-card__open" onclick="event.stopPropagation();openMixBundleBuilder()">Mix &amp; Match 10-Vial Set</button><div class="product-card__sub">Choose any 10 available research vials, including repeats.</div><div class="product-card__price">Save 25%</div><div class="bundle-card-note">Compared with the selected vials' individual prices</div><div class="product-card__actions"><button type="button" class="product-card__action product-card__action--cart" onclick="event.stopPropagation();openMixBundleBuilder()">Build set</button></div></div>
+    <div class="product-card__body"><button type="button" class="product-card__name product-card__open" onclick="event.stopPropagation();openMixBundleBuilder()">Mix &amp; Match 10-Vial Set</button><div class="product-card__sub">Choose any 10 available research vials and strengths, including repeats.</div><div class="product-card__price">Save 25%</div><div class="bundle-card-note">Compared with the selected vials' individual prices</div><div class="product-card__actions"><button type="button" class="product-card__action product-card__action--cart" onclick="event.stopPropagation();openMixBundleBuilder()">Build set</button></div></div>
   </div>`;
 }
 
@@ -3181,10 +3188,21 @@ function renderFeatured() {
     .filter(Boolean);
   document.getElementById('featuredGrid').innerHTML = makeMixBundleCard(true) + featured.map(product => makeCard(product, true)).join('');
 }
+// One merchandising order for the catalogue and the set builder; variants stay together.
+const CATALOGUE_PRIORITY = ['Retatrutide', 'GHK-Cu', 'Tesamorelin', 'BPC-157', 'CJC-1295 (No DAC) + Ipamorelin', 'KLOW'];
+function catalogueProducts(products) {
+  const rank = p => p.category === 'accessories' ? 100 : CATALOGUE_PRIORITY.includes(p.name) ? CATALOGUE_PRIORITY.indexOf(p.name) : 50;
+  return [...products].sort((a, b) => rank(a) - rank(b) || (a.variantGroup && a.variantGroup === b.variantGroup ? parseFloat(a.size) - parseFloat(b.size) : 0));
+}
 function renderShop(filter) {
-  const list = PRODUCTS.filter(p => !p.hidden && (!filter || filter === 'all' || p.category === filter));
+  document.querySelectorAll('.collection-filters .filter-btn').forEach(button => {
+    const category = button.dataset.filter;
+    button.querySelector('.filter-count').textContent = PRODUCTS.filter(p => !p.hidden && (category === 'all' || p.category === category)).length;
+    button.setAttribute('aria-pressed', String(category === (filter || 'all')));
+  });
+  const list = catalogueProducts(PRODUCTS.filter(p => !p.hidden && (!filter || filter === 'all' || p.category === filter)));
   const count = document.getElementById('shopFilterCount');
-  if (count) count.innerHTML = `Showing <strong>${list.length} ${list.length === 1 ? 'product' : 'products'}</strong> · ${filter && filter !== 'all' ? document.querySelector('.collection-filters .filter-btn.active')?.textContent || 'Selected category' : 'All categories'}`;
+  if (count) count.innerHTML = `Showing <strong>${list.length} ${list.length === 1 ? 'product' : 'products'}</strong> · ${filter && filter !== 'all' ? document.querySelector('.collection-filters .filter-btn.active')?.dataset.label || 'Selected category' : 'All categories'}`;
   document.getElementById('shopGrid').innerHTML = (filter && filter !== 'all' ? '' : makeMixBundleCard()) + list.map(p=>makeCard(p,false)).join('');
 }
 function renderReconSupplies() {
@@ -3338,7 +3356,7 @@ function viewProduct(id, updateHistory = true) {
   const pdpVials = document.getElementById('pdpVials');
   if (pdpVials) {
     pdpVials.innerHTML = p.img
-      ? `<img class="pdp-product-photo${p.kind === 'kit' ? ' pdp-product-photo--kit' : ''}" src="${p.img}" alt="${p.kind === 'kit' ? 'PeptideLab BAC Water with two syringes and one alcohol wipe shown for illustration' : `${p.name} ${p.size}`}">`
+      ? `<img class="pdp-product-photo${p.kind === 'kit' ? ' pdp-product-photo--kit' : ''}"${vialPhotoAttributes(p)} src="${p.img}" alt="${p.kind === 'kit' ? 'PeptideLab BAC Water with two syringes and one alcohol wipe shown for illustration' : `${p.name} ${p.size}`}">`
       : `<div class="pdp-vials-wrap">
           <div style="width:105px">${makeVialSVG(p)}</div>
           <div style="width:78px;opacity:.72;transform:translateY(10px)">${makeVialSVG(p)}</div>

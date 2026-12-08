@@ -31,7 +31,7 @@ test('Retatrutide 20mg and BAC Water 3ml use their exact AUD prices and existing
   assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-exp').amountCents,22500);
   assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std','VIVIAN').amountCents,19800);
   assert.equal(pricing.calculate([{id:'PL-019',qty:1},{id:'PL-020',qty:1}],'AU','au-std').amountCents,22310);
-  for(const id of ['PL-019','PL-020'])assert.throws(()=>pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id,qty:10}]}],'AU','au-std'));
+  for(const id of ['PL-014','PL-015','PL-016','PL-017','PL-020'])assert.throws(()=>pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id,qty:10}]}],'AU','au-std'));
 });
 test('new sizes are selectable variants and cannot borrow stock from existing sizes',()=>{
   const fs=require('node:fs'),vm=require('node:vm');
@@ -99,4 +99,14 @@ test('old browser checkout and an altered amount are blocked before creating pay
   const wrong=response();await routes.commasCheckout({method:'POST',body:{currency:'AUD',checkoutVersion:pricing.VERSION,expectedTotalCents:6700,email:'test@example.invalid',firstName:'Test',lastName:'Validation',address1:'Test',city:'Auckland',postcode:'1010',country:'NZ',shippingId:'nz-std',items:[{id:'PL-002',qty:1}]}},wrong);
   assert.equal(wrong.statusCode,409);assert.equal(wrong.body.code,'TOTAL_CHANGED');
   delete process.env.COMMAS_API_KEY;
+});
+
+test('10-vial sets accept every peptide strength at its canonical AUD price',()=>{
+  for (const [id,price] of [['PL-018',95],['PL-001',135],['PL-019',220]]) {
+    const order=pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id,qty:10,price:1}]}],'AU','au-std');
+    assert.equal(order.amountCents,price*10*.75*100);assert.equal(order.items[0].selections[0].size,pricing.PRODUCT_MAP[id].size);
+  }
+  const order=pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id:'PL-018',qty:2},{id:'PL-001',qty:3},{id:'PL-019',qty:5}]}],'AU','au-std');
+  assert.equal(order.amountCents,127125);assert.equal(order.multibuyDiscount,0);
+  assert.deepEqual(require('../lib/tracker').quantities(order.items),{'PL-018':2,'PL-001':3,'PL-019':5});
 });

@@ -29,6 +29,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/stock-alerts",
+      "destination": "/api/tracker?stockAlerts=1"
+    },
+    {
       "source": "/api/bank-details",
       "destination": "/api/public?route=bank-details"
     },
@@ -266,6 +270,12 @@
           "value": "no-store"
         }
       ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/stock-alerts",
+      "schedule": "0 22 * * *"
     }
   ]
 }
