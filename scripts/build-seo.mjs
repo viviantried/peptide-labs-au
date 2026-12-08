@@ -16,7 +16,7 @@ for (const [id, slug] of Object.entries(slugs)) {
   const path = '/products/' + slug;
   if (routes.some(route => route.path === path)) continue;
   const product = products.find(item => item.id === id);
-  const label = product.kind === 'syringes' ? product.name + ' ' + product.size : product.name;
+  const label = product.kind === 'syringes' || product.variantListing ? product.name + ' ' + product.size : product.name;
   routes.push({id:'product', path, product, title:label + ' | Product Information | PeptideLab', description:'View listed specifications and documentation information for ' + label + '. Contact PeptideLab for product and lot enquiries.'});
 }
 function head(route) {
@@ -37,7 +37,7 @@ for (const [index, route] of routes.entries()) {
   html = html.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*\/>/, head(route));
   html = html.replace(/<div class="page(?: active)?" id="page-([^"<>]+)">/g, (_, id) => `<div class="page${id === route.id ? ' active' : ''}" id="page-${id}">`);
   if (route.product) {
-    html = html.replace(/(<h1[^>]*id="pdpName"[^>]*>)[\s\S]*?<\/h1>/, '$1' + escape(route.product.name) + '</h1>');
+    html = html.replace(/(<h1[^>]*id="pdpName"[^>]*>)[\s\S]*?<\/h1>/, '$1' + escape(route.product.name + (route.product.variantListing ? ' ' + route.product.size : '')) + '</h1>');
     html = html.replace(/(<[^>]+id="pdpDesc"[^>]*>)[\s\S]*?(<\/p>)/, '$1' + escape(route.product.desc) + '$2');
     html = html.replace('<body>', '<body class="product-page-active">');
   }

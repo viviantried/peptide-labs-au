@@ -113,76 +113,84 @@
       "destination": "/seo-pages/page-15.html"
     },
     {
-      "source": "/products/bpc-157",
+      "source": "/products/retatrutide-20mg",
       "destination": "/seo-pages/page-16.html"
     },
     {
-      "source": "/products/tb-500",
+      "source": "/products/bpc-157",
       "destination": "/seo-pages/page-17.html"
     },
     {
-      "source": "/products/tesamorelin",
+      "source": "/products/tb-500",
       "destination": "/seo-pages/page-18.html"
     },
     {
-      "source": "/products/semax",
+      "source": "/products/tesamorelin",
       "destination": "/seo-pages/page-19.html"
     },
     {
-      "source": "/products/selank",
+      "source": "/products/semax",
       "destination": "/seo-pages/page-20.html"
     },
     {
-      "source": "/products/deep-sleep-inducing-peptide",
+      "source": "/products/selank",
       "destination": "/seo-pages/page-21.html"
     },
     {
-      "source": "/products/melanotan-2",
+      "source": "/products/deep-sleep-inducing-peptide",
       "destination": "/seo-pages/page-22.html"
     },
     {
-      "source": "/products/melanotan-1",
+      "source": "/products/melanotan-2",
       "destination": "/seo-pages/page-23.html"
     },
     {
-      "source": "/products/nad-plus",
+      "source": "/products/melanotan-1",
       "destination": "/seo-pages/page-24.html"
     },
     {
-      "source": "/products/ghk-cu",
+      "source": "/products/nad-plus",
       "destination": "/seo-pages/page-25.html"
     },
     {
-      "source": "/products/mots-c",
+      "source": "/products/ghk-cu",
       "destination": "/seo-pages/page-26.html"
     },
     {
-      "source": "/products/klow",
+      "source": "/products/mots-c",
       "destination": "/seo-pages/page-27.html"
     },
     {
-      "source": "/products/cjc-1295-no-dac-ipamorelin",
+      "source": "/products/klow",
       "destination": "/seo-pages/page-28.html"
     },
     {
-      "source": "/products/glutathione",
+      "source": "/products/cjc-1295-no-dac-ipamorelin",
       "destination": "/seo-pages/page-29.html"
     },
     {
-      "source": "/products/bac-water",
+      "source": "/products/glutathione",
       "destination": "/seo-pages/page-30.html"
     },
     {
-      "source": "/products/research-starter-kit",
+      "source": "/products/bac-water",
       "destination": "/seo-pages/page-31.html"
     },
     {
-      "source": "/products/research-syringes",
+      "source": "/products/bac-water-3ml",
       "destination": "/seo-pages/page-32.html"
     },
     {
-      "source": "/products/research-syringes-30-pack",
+      "source": "/products/research-starter-kit",
       "destination": "/seo-pages/page-33.html"
+    },
+    {
+      "source": "/products/research-syringes",
+      "destination": "/seo-pages/page-34.html"
+    },
+    {
+      "source": "/products/research-syringes-30-pack",
+      "destination": "/seo-pages/page-35.html"
     }
   ],
   "buildCommand": "node --test tests/checkout-currency.test.js && node scripts/build-seo.mjs",
