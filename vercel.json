@@ -267,5 +267,11 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/stock-alerts",
+      "schedule": "0 22 * * *"
+    }
   ]
 }

@@ -960,6 +960,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .collection-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
 .filter-btn { padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 20px; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all var(--transition); background: var(--card-bg); }
 .filter-btn:hover, .filter-btn.active { border-color: var(--teal-500); background: var(--teal-50); color: var(--teal-700); }
+.collection-filters .filter-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 10px 16px; border: 1px solid #DCE4EE; border-radius: 999px; background: #FFF; color: #1B273C; font-weight: 700; }
+.collection-filters .filter-count { color: #65758A; font-size: .9em; }
+.collection-filters .filter-btn:hover { border-color: #7A90AA; }
+.collection-filters .filter-btn.active { background: #172238; border-color: #172238; color: #FFF; }
+.collection-filters .filter-btn.active .filter-count { color: #CBD5E1; }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
@@ -3909,6 +3914,17 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .product-page-img__vials { display: grid; width: 100%; height: auto; place-items: center; }
 .pdp-product-photo,
 .pdp-product-photo--kit { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; border-radius: 10px; }
+/* Keep the camera framing and square canvas consistent across vial strengths.
+   Zoom trims background only; caps, labels and vial bases remain visible. */
+.product-page-img:has([data-vial-photo]),
+.product-page-img__vials:has([data-vial-photo]) { aspect-ratio: 1; }
+.product-page-img__vials:has([data-vial-photo]) { height: 100%; overflow: hidden; }
+.product-card__img,
+#page-home .featured-products .product-card__img { height: auto; aspect-ratio: 1; }
+.product-card__photo[data-vial-photo],
+.pdp-product-photo[data-vial-photo] { width: 100%; height: 100%; max-height: none; aspect-ratio: 1; object-fit: cover; object-position: center; padding: 0; transform: scale(var(--vial-scale, 1)); border-radius: 0; }
+.product-card:hover .product-card__photo[data-vial-photo],
+.pdp-product-photo[data-vial-photo]:hover { transform: scale(var(--vial-scale, 1)); }
 .product-page-info { padding-top: 2px; }
 .product-page-heading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: 16px; }
 .product-page-eyebrow { margin-bottom: 5px; color: #65758A !important; }

@@ -6,8 +6,8 @@
 'use strict';
 const PRODUCTS = [
   { id:'PL-001', name:'Retatrutide', size:'10mg', price:135, image:'/images/retatrutide.jpg' },
-  { id:'PL-018', name:'Retatrutide', size:'5mg', price:95, image:'/images/retatrutide.jpg' },
-  { id:'PL-019', name:'Retatrutide', size:'20mg', price:220, image:'/images/retatrutide-20mg.png' },
+  { id:'PL-018', name:'Retatrutide', size:'5mg', price:95, image:'/images/retatrutide-5mg.png' },
+  { id:'PL-019', name:'Retatrutide', size:'20mg', price:220, image:'/images/retatrutide-20mg.png', imageScale:1.025 },
   { id:'PL-002', name:'BPC-157', size:'10mg', price:85, image:'/images/bpc-157.jpg' },
   { id:'PL-003', name:'TB-500', size:'5mg', price:69, image:'/images/tb-500.jpg' },
   { id:'PL-004', name:'Tesamorelin', size:'5mg', price:95, image:'/images/tesamorelin.jpg' },
@@ -17,10 +17,10 @@ const PRODUCTS = [
   { id:'PL-008', name:'Melanotan-2', size:'10mg', price:69, image:'/images/melanotan-2.jpg' },
   { id:'PL-009', name:'Melanotan-1', size:'10mg', price:69, image:'/images/melanotan-1.jpg' },
   { id:'PL-011', name:'NAD+', size:'500mg', price:65, image:'/images/nad-plus.jpg' },
-  { id:'PL-012', name:'GHK-Cu', size:'50mg', price:45, image:'/images/ghk-cu.jpg' },
+  { id:'PL-012', name:'GHK-Cu', size:'50mg', price:45, image:'/images/ghk-cu-framed-v2.png', imageScale:1.025 },
   { id:'PL-013', name:'Glutathione', size:'1500mg', price:75, image:'/images/glutathione.jpg' },
   { id:'PL-014', name:'BAC Water', size:'10ml', price:19, image:'/images/bac-water.jpg' },
-  { id:'PL-020', name:'BAC Water', size:'3ml', price:10, image:'/images/bac-water-3ml.png' },
+  { id:'PL-020', name:'BAC Water', size:'3ml', price:10, image:'/images/bac-water-3ml.png', imageScale:1.07 },
   {"id": "PL-021", "name": "MOTS-C", "size": "10mg", "price": 90, "image": "/images/mots-c-10mg.png"},
   {"id": "PL-022", "name": "KLOW", "size": "80mg", "price": 170, "image": "/images/klow-80mg.png"},
   {"id": "PL-023", "name": "CJC-1295 (No DAC) + Ipamorelin", "size": "10mg", "price": 115, "image": "/images/cjc-1295-ipamorelin-10mg-v5.png"},
@@ -32,7 +32,8 @@ const PRODUCTS = [
 const PRODUCT_MAP = Object.fromEntries(PRODUCTS.map(product => [product.id, product]));
 const PROMO_CODES = { VIVIAN:10, TIKTOK:10, INSTA:10, REORDER:15 };
 const MIX_BUNDLE_ID = 'PL-MIX-10';
-const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-018','PL-019','PL-020']);
+const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-020']);
+function isMixEligible(id) { return Object.hasOwn(PRODUCT_MAP, id) && !MIX_EXCLUDED.has(id); }
 const CURRENCY = 'AUD';
 const VERSION = 'aud-2026-11-22-v1';
 const FREE_SHIP_THRESHOLD = 200;
@@ -63,7 +64,7 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
       const selections = item.selections.map(selection => {
         const product = PRODUCT_MAP[selection.id];
         const qty = Number(selection.qty);
-        if (!product || MIX_EXCLUDED.has(selection.id) || selectionIds.has(selection.id) || !Number.isInteger(qty) || qty < 1 || qty > 10) throw new Error('INVALID_CART');
+        if (!isMixEligible(selection.id) || selectionIds.has(selection.id) || !Number.isInteger(qty) || qty < 1 || qty > 10) throw new Error('INVALID_CART');
         selectionIds.add(selection.id);
         return { id:product.id, name:product.name, size:product.size, qty };
       });
@@ -96,5 +97,5 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
   return { currency:CURRENCY, version:VERSION, amountCents:Math.round(total * 100), items, subtotal, multibuyDiscount, mbDiscount:multibuyDiscount, promoDiscount, discount:Math.round((multibuyDiscount + promoDiscount) * 100) / 100, shipping, shippingMethodId:selected.id, shippingMethod:selected.label, shippingProtection:shippingProtection === true, shippingProtectionPrice, total };
 }
 
-return Object.freeze({ CURRENCY, VERSION, FREE_SHIP_THRESHOLD, SHIPPING_PROTECTION_PRICE, PRODUCTS, PRODUCT_MAP, PROMO_CODES, shippingOptions, calculate });
+return Object.freeze({ CURRENCY, VERSION, FREE_SHIP_THRESHOLD, SHIPPING_PROTECTION_PRICE, PRODUCTS, PRODUCT_MAP, PROMO_CODES, isMixEligible, shippingOptions, calculate });
 });

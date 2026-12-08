@@ -59,11 +59,12 @@ module.exports = async function(req,res) {
   try {
     if (req.method==='GET') {
       const inventory = await store.inventory();
+      const stockAlerts = await require('../lib/low-stock-alerts').status().catch(()=>({unavailable:true}));
       const limit = req.query?.export==='1' ? 10000 : 500;
       const orders = await store.query('SELECT id,created_at,expires_at,status,details,emails,tracking,carrier FROM pl_orders ORDER BY created_at DESC LIMIT $1',[limit]);
       const [counts] = await store.query(`SELECT count(*)::int AS total, count(*) FILTER (WHERE status='pending')::int AS pending, count(*) FILTER (WHERE status='paid')::int AS paid, count(*) FILTER (WHERE emails->>'customer' IN ('failed','pending') OR emails->>'owner' IN ('failed','pending') OR emails->>'tracking'='failed')::int AS email_issues FROM pl_orders`);
       const events = await store.query('SELECT * FROM pl_events ORDER BY id DESC LIMIT 50');
-      return res.status(200).json({orders,inventory,counts,events,checkedAt:new Date().toISOString(),limit});
+      return res.status(200).json({orders,inventory,counts,events,stockAlerts,checkedAt:new Date().toISOString(),limit});
     }
     if (req.method!=='POST') return res.status(405).json({error:'Method not allowed'});
     const b=req.body || {};
@@ -85,7 +86,8 @@ module.exports = async function(req,res) {
           restockAlerts={status:'failed',attempted:0,accepted:0,failed:0};
         }
       }
-      return res.status(200).json({ok:true,inventory:row.value,...(restockAlerts ? {restockAlerts} : {})});
+      const lowStockAlerts=await require('../lib/low-stock-alerts').safelyCheck();
+      return res.status(200).json({ok:true,inventory:row.value,lowStockAlerts,...(restockAlerts ? {restockAlerts} : {})});
     }
     return res.status(400).json({error:'Unknown action'});
   } catch (error) {
