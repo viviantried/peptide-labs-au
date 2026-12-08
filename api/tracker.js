@@ -51,6 +51,7 @@ async function newsletterContacts(req,res) {
 }
 
 module.exports = async function(req,res) {
+  if (req.query?.stockAlerts==='1') return require('../lib/stock-alert-handler')(req,res);
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Robots-Tag','noindex, nofollow');
   if (!store.authorized(req)) return res.status(401).json({error:'Please enter your admin key.'});

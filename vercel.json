@@ -29,6 +29,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/stock-alerts",
+      "destination": "/api/tracker?stockAlerts=1"
+    },
+    {
       "source": "/api/bank-details",
       "destination": "/api/public?route=bank-details"
     },

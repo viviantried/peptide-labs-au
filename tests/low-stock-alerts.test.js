@@ -63,3 +63,12 @@ test('out-of-stock Glutathione restock signups persist and deduplicate without s
   const rows=await store.query("SELECT email,sku,notified_at FROM pl_restock_alerts WHERE sku='PL-013'");
   assert.deepEqual(rows,[{email:'researcher@example.invalid',sku:'PL-013',notified_at:null}]);assert.equal(requests.length,0);
 });
+
+test('the shared tracker route only permits authorized stock checks',async()=>{
+  const handler=require('../api/tracker');
+  const response=()=>({setHeader(){},status(n){this.code=n;return this},json(body){this.body=body;return this}});
+  const denied=response();await handler({method:'GET',headers:{},query:{stockAlerts:'1'}},denied);assert.equal(denied.code,401);assert.equal(requests.length,0);
+  process.env.CRON_SECRET='test-cron';
+  const accepted=response();await handler({method:'GET',headers:{authorization:'Bearer test-cron'},query:{stockAlerts:'1'}},accepted);assert.equal(accepted.code,200);assert.equal(accepted.body.status,'accepted');assert.equal(requests.length,1);
+  const orders=response();await handler({method:'GET',headers:{authorization:'Bearer test-cron'},query:{}},orders);assert.equal(orders.code,401);
+});
