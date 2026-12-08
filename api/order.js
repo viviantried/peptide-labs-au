@@ -69,7 +69,7 @@ function bundleSelection(raw) {
   const selections = raw.map(selection => {
     const product = PRODUCT_CATALOG[selection.id];
     const qty = Number(selection.qty);
-    if (!product || ['PL-014', 'PL-015', 'PL-016', 'PL-017', 'PL-018'].includes(selection.id) || !Number.isInteger(qty) || qty < 1 || qty > 10) throw new Error('Invalid bundle');
+    if (!product || ['PL-014', 'PL-015', 'PL-016', 'PL-017', 'PL-018', 'PL-019', 'PL-020'].includes(selection.id) || !Number.isInteger(qty) || qty < 1 || qty > 10) throw new Error('Invalid bundle');
     return { id:selection.id, name:product.name, size:product.size, price:product.price, qty };
   });
   if (selections.reduce((sum, item) => sum + item.qty, 0) !== 10 || new Set(selections.map(item => item.id)).size !== selections.length) throw new Error('Invalid bundle');

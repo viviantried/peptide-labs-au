@@ -153,24 +153,36 @@
       "destination": "/seo-pages/page-25.html"
     },
     {
-      "source": "/products/glutathione",
+      "source": "/products/mots-c",
       "destination": "/seo-pages/page-26.html"
     },
     {
-      "source": "/products/bac-water",
+      "source": "/products/klow",
       "destination": "/seo-pages/page-27.html"
     },
     {
-      "source": "/products/research-starter-kit",
+      "source": "/products/cjc-1295-no-dac-ipamorelin",
       "destination": "/seo-pages/page-28.html"
     },
     {
-      "source": "/products/research-syringes",
+      "source": "/products/glutathione",
       "destination": "/seo-pages/page-29.html"
     },
     {
-      "source": "/products/research-syringes-30-pack",
+      "source": "/products/bac-water",
       "destination": "/seo-pages/page-30.html"
+    },
+    {
+      "source": "/products/research-starter-kit",
+      "destination": "/seo-pages/page-31.html"
+    },
+    {
+      "source": "/products/research-syringes",
+      "destination": "/seo-pages/page-32.html"
+    },
+    {
+      "source": "/products/research-syringes-30-pack",
+      "destination": "/seo-pages/page-33.html"
     }
   ],
   "buildCommand": "node --test tests/checkout-currency.test.js && node scripts/build-seo.mjs",

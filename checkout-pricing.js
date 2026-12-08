@@ -7,6 +7,7 @@
 const PRODUCTS = [
   { id:'PL-001', name:'Retatrutide', size:'10mg', price:135, image:'/images/retatrutide.jpg' },
   { id:'PL-018', name:'Retatrutide', size:'5mg', price:95, image:'/images/retatrutide.jpg' },
+  { id:'PL-019', name:'Retatrutide', size:'20mg', price:220, image:'/images/retatrutide-20mg.png' },
   { id:'PL-002', name:'BPC-157', size:'10mg', price:85, image:'/images/bpc-157.jpg' },
   { id:'PL-003', name:'TB-500', size:'5mg', price:69, image:'/images/tb-500.jpg' },
   { id:'PL-004', name:'Tesamorelin', size:'5mg', price:95, image:'/images/tesamorelin.jpg' },
@@ -19,6 +20,10 @@ const PRODUCTS = [
   { id:'PL-012', name:'GHK-Cu', size:'50mg', price:45, image:'/images/ghk-cu.jpg' },
   { id:'PL-013', name:'Glutathione', size:'1500mg', price:75, image:'/images/glutathione.jpg' },
   { id:'PL-014', name:'BAC Water', size:'10ml', price:19, image:'/images/bac-water.jpg' },
+  { id:'PL-020', name:'BAC Water', size:'3ml', price:10, image:'/images/bac-water-3ml.png' },
+  {"id": "PL-021", "name": "MOTS-C", "size": "10mg", "price": 90, "image": "/images/mots-c-10mg.png"},
+  {"id": "PL-022", "name": "KLOW", "size": "80mg", "price": 170, "image": "/images/klow-80mg.png"},
+  {"id": "PL-023", "name": "CJC-1295 (No DAC) + Ipamorelin", "size": "10mg", "price": 115, "image": "/images/cjc-1295-no-dac-ipamorelin-10mg.png"},
   { id:'PL-016', name:'Research Syringes', size:'10 pack', price:10, image:'/images/syringes-10-pack.png', accessory:true },
   { id:'PL-017', name:'Research Syringes', size:'30 pack', price:25, image:'/images/syringes-10-pack.png', accessory:true },
   { id:'PL-015', name:'Research Starter Kit', size:'1 kit', price:25, image:'/images/research-starter-kit.webp' },
@@ -27,7 +32,7 @@ const PRODUCTS = [
 const PRODUCT_MAP = Object.fromEntries(PRODUCTS.map(product => [product.id, product]));
 const PROMO_CODES = { VIVIAN:10, TIKTOK:10, INSTA:10, REORDER:15 };
 const MIX_BUNDLE_ID = 'PL-MIX-10';
-const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-018']);
+const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-018','PL-019','PL-020']);
 const CURRENCY = 'AUD';
 const VERSION = 'aud-2026-11-22-v1';
 const FREE_SHIP_THRESHOLD = 200;

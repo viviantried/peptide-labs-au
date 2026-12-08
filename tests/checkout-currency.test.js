@@ -23,12 +23,45 @@ test('the reported BPC-157 order is A$85 plus A$15 NZ shipping, exactly A$100',(
   const t=pricing.calculate([{id:'PL-002',qty:1,price:57}],'NZ','nz-std');
   assert.equal(t.currency,'AUD');assert.equal(t.subtotal,85);assert.equal(t.shipping,15);assert.equal(t.amountCents,10000);
 });
+test('Retatrutide 20mg and BAC Water 3ml use their exact AUD prices and existing shipping rules',()=>{
+  const ret=pricing.calculate([{id:'PL-019',qty:1,price:135}],'AU','au-std');
+  assert.equal(ret.items[0].size,'20mg');assert.equal(ret.subtotal,220);assert.equal(ret.amountCents,22000);assert.equal(ret.shipping,0);
+  const water=pricing.calculate([{id:'PL-020',qty:1,price:19}],'AU','au-std');
+  assert.equal(water.items[0].size,'3ml');assert.equal(water.subtotal,10);assert.equal(water.amountCents,2000);
+  assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-exp').amountCents,22500);
+  assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std','VIVIAN').amountCents,19800);
+  assert.equal(pricing.calculate([{id:'PL-019',qty:1},{id:'PL-020',qty:1}],'AU','au-std').amountCents,22310);
+  for(const id of ['PL-019','PL-020'])assert.throws(()=>pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id,qty:10}]}],'AU','au-std'));
+});
+test('new sizes are selectable variants and cannot borrow stock from existing sizes',()=>{
+  const fs=require('node:fs'),vm=require('node:vm');
+  const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
+  const products=vm.runInNewContext(html.match(/const PRODUCTS = ([\s\S]*?);\n\n\/\//)[1],{CheckoutPricing:pricing});
+  const context={PRODUCTS:products,inventory:{'PL-001':30,'PL-014':40},restocking:{},getReservedQty:()=>0};
+  vm.createContext(context);vm.runInContext(html.slice(html.indexOf('function getStock('),html.indexOf('let restockRequestVersion')),context);
+  assert.deepEqual(Array.from(context.getProductOptions(products.find(p=>p.id==='PL-001')),p=>p.size),['5mg','10mg','20mg']);
+  assert.deepEqual(Array.from(context.getProductOptions(products.find(p=>p.id==='PL-014')),p=>p.size),['3ml','10ml']);
+  assert.equal(context.getStock('PL-019'),0);assert.equal(context.getStock('PL-020'),0);
+  context.inventory['PL-019']=10;context.inventory['PL-020']=10;
+  assert.equal(context.getStock('PL-019'),10);assert.equal(context.getStock('PL-020'),10);
+  assert.equal(require('../lib/restock-alerts').productForSku('PL-019').name,'Retatrutide 20mg');
+  assert.equal(require('../lib/restock-alerts').productForSku('PL-020').name,'BAC Water 3ml');
+});
 test('shipping, protection, accessories, discounts and bundles use AUD cents',()=>{
   assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'AU','au-std','',true).amountCents,10000);
   assert.equal(pricing.calculate([{id:'PL-001',qty:2}],'AU','au-exp').amountCents,26690);
   assert.equal(pricing.calculate([{id:'PL-016',qty:2}],'AU','au-std').amountCents,3000);
   assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'NZ','nz-std','VIVIAN').amountCents,9150);
   assert.equal(pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id:'PL-002',qty:10}]}],'AU','au-std').amountCents,63750);
+});
+test('new listing prices are enforced in AUD and all generated product images exist',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  for(const [id,price,size] of [['PL-019',220,'20mg'],['PL-020',10,'3ml'],['PL-021',90,'10mg'],['PL-022',170,'80mg'],['PL-023',115,'10mg']]){
+    const order=pricing.calculate([{id,qty:1,price:1}],'AU','au-std');
+    assert.equal(order.subtotal,price,id);assert.equal(order.currency,'AUD');assert.equal(order.items[0].size,size);
+    assert.equal(order.amountCents,(price+(price>=200?0:10))*100,id);
+    assert.ok(fs.existsSync(path.join(__dirname,'..',order.items[0].image)),id+' image');
+  }
 });
 test('rejects invalid shipping and duplicate cart lines',()=>{
   assert.throws(()=>pricing.calculate([{id:'PL-002',qty:1}],'NZ','au-std'));
