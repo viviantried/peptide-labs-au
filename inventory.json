@@ -9,6 +9,11 @@
     "weekly_sold": 0,
     "restocking": false
   },
+  "PL-019": {
+    "stock": 10,
+    "weekly_sold": 0,
+    "restocking": false
+  },
   "PL-002": {
     "stock": 35,
     "weekly_sold": 5,
@@ -69,6 +74,11 @@
     "weekly_sold": 6,
     "restocking": false
   },
+  "PL-020": {
+    "stock": 10,
+    "weekly_sold": 0,
+    "restocking": false
+  },
   "PL-015": {
     "stock": 50,
     "weekly_sold": 0,
@@ -76,6 +86,21 @@
   },
   "PL-SYR": {
     "stock": 2500,
+    "weekly_sold": 0,
+    "restocking": false
+  },
+  "PL-021": {
+    "stock": 10,
+    "weekly_sold": 0,
+    "restocking": false
+  },
+  "PL-022": {
+    "stock": 10,
+    "weekly_sold": 0,
+    "restocking": false
+  },
+  "PL-023": {
+    "stock": 10,
     "weekly_sold": 0,
     "restocking": false
   }

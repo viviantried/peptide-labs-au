@@ -13,6 +13,7 @@ const ALERT_TABLE = 'Restock Alerts';
 const PRODUCTS = {
   'PL-001': 'Retatrutide 10mg',
   'PL-018': 'Retatrutide 5mg',
+  'PL-019': 'Retatrutide 20mg',
   'PL-002': 'BPC-157 10mg',
   'PL-003': 'TB-500 5mg',
   'PL-004': 'Tesamorelin 5mg',
@@ -25,6 +26,10 @@ const PRODUCTS = {
   'PL-012': 'GHK-Cu 50mg',
   'PL-013': 'Glutathione 1500mg',
   'PL-014': 'BAC Water 10ml',
+  'PL-020': 'BAC Water 3ml',
+  "PL-021": "MOTS-C 10mg",
+  "PL-022": "KLOW 80mg",
+  "PL-023": "CJC-1295 (No DAC) + Ipamorelin 10mg",
   'PL-015': 'Research Starter Kit',
   'PL-SYR': 'Research Syringes (individual units)',
 };
