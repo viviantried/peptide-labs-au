@@ -985,14 +985,10 @@
     <div class="container">
       <div class="newsletter-panel">
         <div class="newsletter-panel__copy">
-          <div class="section-label">PeptideLab updates</div>
-          <h2 class="section-title" id="newsletterTitle">Join the list. Get 10% off.</h2>
-          <p>Sign up for restock news, new releases and subscriber offers. Unlock your 10% discount after joining.</p>
-          <ul aria-label="Newsletter benefits">
-            <li>Priority restock alerts</li>
-            <li>Subscriber-only offers</li>
-            <li>New compound releases</li>
-          </ul>
+          
+          <h2 class="section-title" id="newsletterTitle">Get 10% off your first order.</h2>
+          <p>Plus first access to restocks and new releases.</p>
+
         </div>
         <form class="newsletter-form" id="newsletterForm" onsubmit="submitNewsletter(event)" novalidate>
           <label class="sr-only" for="newsletterEmail">Email address</label>
@@ -1004,11 +1000,7 @@
             <label for="newsletterWebsite">Website</label>
             <input id="newsletterWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
-          <label class="newsletter-consent">
-            <input id="newsletterConsent" type="checkbox" required>
-            <span id="newsletterConsentText">I agree to receive marketing emails from PeptideLab. I can unsubscribe at any time.</span>
-          </label>
-          <p class="newsletter-form__privacy" id="newsletterPrivacy">No spam. Your email is used only for these updates. See our <a href="/privacy" onclick="showPage('privacy');return false;">Privacy Policy</a>.</p>
+          <p class="newsletter-form__privacy" id="newsletterConsentText">By entering your email and selecting Unlock my code, you agree to receive PeptideLab marketing emails. Unsubscribe any time. <a id="newsletterPrivacy" href="/privacy" onclick="showPage('privacy');return false;">Privacy Policy</a>.</p>
           <p class="newsletter-form__status" id="newsletterStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -2794,11 +2786,10 @@ async function submitNewsletter(event) {
   event.preventDefault();
   const form = document.getElementById('newsletterForm');
   const email = document.getElementById('newsletterEmail');
-  const consent = document.getElementById('newsletterConsent');
   const website = document.getElementById('newsletterWebsite');
   const submit = document.getElementById('newsletterSubmit');
   const status = document.getElementById('newsletterStatus');
-  if (!form || !email || !consent || !submit || !status || submit.disabled) return;
+  if (!form || !email || !submit || !status || submit.disabled) return;
   status.className = 'newsletter-form__status';
   status.textContent = '';
   if (!form.checkValidity()) {
@@ -2812,7 +2803,7 @@ async function submitNewsletter(event) {
       signal: AbortSignal.timeout(25000),
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email.value, consent: consent.checked, website: website?.value || '' })
+      body: JSON.stringify({ email: email.value, consent: true, website: website?.value || '' })
     });
     const responseText = await response.text();
     let data = {};
