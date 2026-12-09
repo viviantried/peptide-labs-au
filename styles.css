@@ -6068,3 +6068,39 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #page-home .featured-products__heading h1 { font-size: 11px; letter-spacing: .06em; }
   #page-home .featured-products__heading button { font-size: 11px; }
 }
+
+/* Mobile product detail: consistent typography and compact spacing. */
+@media (max-width: 768px) {
+  #page-product .product-page-eyebrow { display: none; }
+  #page-product .product-page-grid { gap: 16px; }
+  #page-product .product-page-heading { gap: 10px; }
+  #page-product .product-page-name { font-size: 26px; line-height: 1.15; margin-bottom: 6px; }
+  #page-product .product-page-id { font-size: 12px; line-height: 1.45; }
+  #page-product .pdp-quality-badge { padding: 7px 10px; gap: 7px; border-radius: 8px; }
+  #page-product .pdp-quality-badge strong { font-size: 12px; }
+  #page-product .pdp-quality-badge small { font-size: 11px; }
+  #page-product .pdp-size-selector { margin: 18px 0; }
+  #page-product .pdp-size-selector > span,
+  #page-product .pdp-bundle-box__title { color: #4D5C70; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  #page-product .pdp-bundle-box__title { margin-bottom: 8px; }
+  #page-product .pdp-size-option span,
+  #page-product .pdp-bundle-option__body { box-sizing: border-box; min-height: 62px; border-radius: 8px; padding: 6px 3px; }
+  #page-product .pdp-size-option strong,
+  #page-product .pdp-bundle-option__qty { font-size: 16px; line-height: 1.2; }
+  #page-product .pdp-size-option small,
+  #page-product .pdp-bundle-option__discount { font-size: 12px; font-weight: 700; line-height: 1.2; }
+  #page-product .pdp-bundle-option__saving { font-size: 10px; }
+  #page-product .pdp-bundle-box__tiers { gap: 7px; }
+  #page-product .pdp-bundle-box__tiers--with-mix { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #page-product .pdp-price-summary { margin: 4px 0 12px; padding: 10px 0; gap: 8px; flex-direction: row; align-items: center; }
+  #page-product .pdp-price-summary .product-page-price { font-size: 28px; }
+  #page-product .pdp-price-summary .product-page-price-note { font-size: 12px; line-height: 1.35; }
+  #page-product .product-page-info-tabs { margin-top: 16px; }
+  #page-product .tab-btn { font-size: 14px; }
+  #page-product .product-page-actions .btn { min-height: 48px; font-size: 16px; border-radius: 10px; }
+  .product-page-active .pdp-mobile-cta button { min-height: 48px; font-size: 16px; border-radius: 10px; }
+}
+@media (max-width: 350px) {
+  #page-product .pdp-bundle-box__tiers--quantities { gap: 4px; }
+  #page-product .pdp-bundle-box__tiers--quantities .pdp-bundle-option__discount { font-size: 11px; }
+}
