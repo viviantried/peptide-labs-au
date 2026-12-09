@@ -30,7 +30,7 @@ const PRODUCTS = [
 ];
 
 const PRODUCT_MAP = Object.fromEntries(PRODUCTS.map(product => [product.id, product]));
-const PROMO_CODES = { VIVIAN:10, TIKTOK:10, INSTA:10, REORDER:15 };
+const PROMO_CODES = { FIRST:10, VIVIAN:10, TIKTOK:10, INSTA:10, REORDER:15 };
 const MIX_BUNDLE_ID = 'PL-MIX-10';
 const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-020']);
 function isMixEligible(id) { return Object.hasOwn(PRODUCT_MAP, id) && !MIX_EXCLUDED.has(id); }

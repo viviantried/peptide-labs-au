@@ -830,6 +830,26 @@
     </div>
   </section>
 
+  <!-- DELIVERY -->
+  <section class="delivery-section" aria-labelledby="deliveryTitle">
+    <div class="container">
+      <div class="delivery-heading"><div><p class="delivery-eyebrow">Delivery</p><h2 id="deliveryTitle">From Australia.<br>Delivered to your door.</h2></div><p class="delivery-intro">Tracked delivery, wherever you research.<br>Standard and express options at checkout.</p></div>
+      <div class="delivery-grid">
+        <article class="delivery-card delivery-card--australia">
+          <div class="delivery-card__top"><span class="delivery-icon" aria-hidden="true">🇦🇺</span><span class="delivery-pill">AUSTRALIA WIDE</span></div>
+          <h3>Australian delivery</h3><p class="delivery-estimate">3–7 business days</p><p class="delivery-caption">Standard delivery estimate after dispatch</p>
+          <ul><li>Standard tracked shipping A$10 · free on orders A$200+</li><li>Express A$15 · estimated 1–3 business days</li><li>Express upgrade A$5 on orders A$200+</li><li>Plain, unmarked outer packaging</li></ul>
+        </article>
+        <article class="delivery-card">
+          <div class="delivery-card__top"><span class="delivery-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/></svg></span><span class="delivery-pill delivery-pill--light">TRACKED</span></div>
+          <h3>International delivery</h3><p class="delivery-estimate">6–21 business days</p><p class="delivery-caption">Standard estimates vary by destination</p>
+          <ul><li>New Zealand: A$15 standard · 6–12 business days</li><li>Other supported destinations: A$20 · 7–21 business days</li><li>Express options and exact rates shown at checkout</li><li>Select your country to see available services</li></ul>
+        </article>
+      </div>
+      <div class="delivery-footer"><p>Orders are processed within 1–2 business days after payment confirmation. Delivery estimates exclude processing time and may vary for rural destinations or customs clearance.</p><a href="/shipping" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('shipping');return false;">Shipping details <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+
   <!-- ORDER ASSURANCE -->
   <section class="section why-section" style="background:var(--body-bg)">
     <div class="container">
@@ -850,12 +870,12 @@
 
   <!-- NEWSLETTER -->
   <section class="section home-newsletter" aria-labelledby="newsletterTitle">
-    <div class="container--narrow">
+    <div class="container">
       <div class="newsletter-panel">
         <div class="newsletter-panel__copy">
           <div class="section-label">PeptideLab updates</div>
-          <h2 class="section-title" id="newsletterTitle">Stay ahead of restocks.</h2>
-          <p>Get useful product updates, new-release notices and occasional subscriber offers.</p>
+          <h2 class="section-title" id="newsletterTitle">Join the list. Get 10% off.</h2>
+          <p>Sign up for restock news, new releases and subscriber offers. Unlock your 10% discount after joining.</p>
           <ul aria-label="Newsletter benefits">
             <li>Priority restock alerts</li>
             <li>Subscriber-only offers</li>
@@ -865,8 +885,8 @@
         <form class="newsletter-form" id="newsletterForm" onsubmit="submitNewsletter(event)" novalidate>
           <label class="sr-only" for="newsletterEmail">Email address</label>
           <div class="newsletter-form__row">
-            <input id="newsletterEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="Enter your email address" aria-describedby="newsletterConsentText newsletterPrivacy" required>
-            <button id="newsletterSubmit" type="submit">Join updates</button>
+            <input id="newsletterEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" aria-describedby="newsletterConsentText newsletterPrivacy" required>
+            <button id="newsletterSubmit" type="submit">Unlock my code</button>
           </div>
           <div class="newsletter-form__trap" aria-hidden="true">
             <label for="newsletterWebsite">Website</label>
@@ -1546,6 +1566,7 @@ let cart = [];
 // CHECKOUT
 // ============================================================
 const PROMO_CODES = {
+  'FIRST': { type: 'percent', value: 10, label: '10% off' },
   'VIVIAN': { type: 'percent', value: 10, label: '10% off' },
   'TIKTOK': { type: 'percent', value: 10, label: '10% off' },
   'INSTA':  { type: 'percent', value: 10, label: '10% off' },
@@ -2682,7 +2703,7 @@ async function submitNewsletter(event) {
     let data = {};
     try { data = responseText ? JSON.parse(responseText) : {}; } catch {}
     if (!response.ok || !data.ok) throw new Error(typeof data.error === 'string' ? data.error : 'We could not add you right now. Please try again.');
-    status.textContent = 'You’re subscribed. Watch your inbox for PeptideLab updates.';
+    status.textContent = 'You’re subscribed! Use code FIRST at checkout for 10% off.';
     status.className = 'newsletter-form__status newsletter-form__status--success';
     form.reset();
   } catch (error) {
@@ -2692,7 +2713,7 @@ async function submitNewsletter(event) {
     status.className = 'newsletter-form__status newsletter-form__status--error';
   } finally {
     submit.disabled = false;
-    submit.innerHTML = 'Get research updates <span aria-hidden="true">→</span>';
+    submit.textContent = 'Unlock my code';
   }
 }
 
