@@ -6035,3 +6035,36 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #homeReconstitutionMount .recon-controls,
   #reconstitutionCalculatorMount .recon-controls { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Align the popular compounds heading and action on mobile. */
+@media (max-width: 700px) {
+  #page-home .featured-products__heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #page-home .featured-products__heading h1 {
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: .09em;
+    white-space: nowrap;
+  }
+  #page-home .featured-products__heading button {
+    flex: 0 0 auto;
+    align-self: center;
+    margin: 0;
+    padding-inline: 0;
+    max-width: none;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  #page-home .featured-products__heading button span { font-size: 16px; }
+}
+@media (max-width: 350px) {
+  #page-home .featured-products__heading h1 { font-size: 11px; letter-spacing: .06em; }
+  #page-home .featured-products__heading button { font-size: 11px; }
+}
