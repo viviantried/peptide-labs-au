@@ -5543,3 +5543,37 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #page-home .delivery-section { padding-top: 4px; }
   #page-home .delivery-heading { margin-bottom: 8px; }
 }
+
+
+/* Keep mobile calculator choices in aligned, single-line rows. */
+@media (max-width: 768px) {
+  .recon-controls { gap: 18px; }
+  .recon-field { width: 100%; }
+  .recon-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+  .recon-options label {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .recon-options span {
+    display: flex;
+    width: 100%;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 3px;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .recon-options { gap: 6px; }
+  .recon-options span { font-size: 11px; }
+}
