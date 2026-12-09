@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="PeptideLab Australia: browse product information, read research documentation guides, and find order, shipping and customer support." />
   <script id="pageStructuredData" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aupeptidelab.com/#organization","name":"PeptideLab","url":"https://aupeptidelab.com/","logo":"https://aupeptidelab.com/images/logo.jpg","email":"support@aupeptidelab.com"},{"@type":"WebSite","@id":"https://aupeptidelab.com/#website","name":"PeptideLab","url":"https://aupeptidelab.com/","publisher":{"@id":"https://aupeptidelab.com/#organization"}},{"@type":"WebPage","@id":"https://aupeptidelab.com/#webpage","url":"https://aupeptidelab.com/","name":"PeptideLab Australia | Research Information & Support","description":"PeptideLab Australia: browse product information, read research documentation guides, and find order, shipping and customer support.","isPartOf":{"@id":"https://aupeptidelab.com/#website"},"inLanguage":"en-AU"}]}</script>
   <!-- SEO:END -->
-  <link rel="stylesheet" href="/styles.css?v=71" />
+  <link rel="stylesheet" href="/styles.css?v=72" />
   <link rel="stylesheet" href="/giveaway.css?v=5" />
   <link rel="icon" type="image/png" href="/images/favicon.png?v=3" />
   <link rel="apple-touch-icon" href="/images/favicon.png?v=3" />
@@ -47,6 +47,36 @@
   .research-guide th { background:#f0f7f6; }
   .research-guide .guide-request { display:inline-block; border-radius:8px; background:#11635f; color:#fff; padding:13px 20px; text-decoration:none; margin:8px 0; }
   .research-guide :focus-visible { outline:3px solid #11635f; outline-offset:4px; }
+</style>
+<style>
+.fulfilment-slider__nav { display:none; }
+@media(max-width:700px){
+ #page-home .fulfilment-slider__track { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+ #page-home .fulfilment-slider__track::-webkit-scrollbar { display:none; }
+ #page-home .fulfilment-slider__track > section { flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; box-sizing:border-box; }
+ #page-home .fulfilment-slider .delivery-section { padding:16px 0 12px; }
+ #page-home .fulfilment-slider .delivery-heading { margin-bottom:12px; }
+ #page-home .fulfilment-slider .delivery-heading h2 { font-size:23px; line-height:1.12; }
+ #page-home .fulfilment-slider .delivery-eyebrow { margin-bottom:5px; }
+ #page-home .fulfilment-slider .delivery-grid { gap:9px; }
+ #page-home .fulfilment-slider .delivery-card { padding:12px 14px; border-radius:16px; }
+ #page-home .fulfilment-slider .delivery-card__top { margin-bottom:5px; }
+ #page-home .fulfilment-slider .delivery-icon { width:30px;height:30px;font-size:18px; }
+ #page-home .fulfilment-slider .delivery-icon svg { width:22px;height:22px; }
+ #page-home .fulfilment-slider .delivery-pill { padding:5px 9px; }
+ #page-home .fulfilment-slider .delivery-card h3 { font-size:17px;margin-bottom:5px; }
+ #page-home .fulfilment-slider .delivery-estimate { font-size:23px;margin-bottom:7px; }
+ #page-home .fulfilment-slider .delivery-card ul { font-size:12px;line-height:1.4;gap:4px; }
+ #page-home .fulfilment-slider .delivery-footer { margin-top:8px; }
+ #page-home .fulfilment-slider .discreet-packaging { padding:16px 0 12px; }
+ #page-home .fulfilment-slider .discreet-packaging__card { padding:20px;gap:12px; }
+ #page-home .fulfilment-slider .discreet-packaging__visual img { max-height:190px; width:100%;object-fit:contain; }
+ #page-home .fulfilment-slider .discreet-packaging__copy .section-title { font-size:25px;margin-bottom:12px; }
+ #page-home .fulfilment-slider .discreet-packaging__copy .section-sub { font-size:14px;line-height:1.5; }
+ #page-home .fulfilment-slider__nav { display:flex;justify-content:center;gap:8px;padding:10px 16px 18px; }
+ #page-home .fulfilment-slider__nav button { border:1px solid #d6dfe8;border-radius:99px;padding:8px 14px;font-size:12px;font-weight:700;color:#172237;background:#fff; }
+ #page-home .fulfilment-slider__nav button[aria-current="true"] { background:#172237;color:#fff;border-color:#172237; }
+}
 </style>
 </head>
 <body>
@@ -801,6 +831,8 @@
     </div>
   </section>
 
+  <div class="fulfilment-slider" aria-label="Delivery and packaging">
+    <div class="fulfilment-slider__track" id="fulfilmentTrack" tabindex="0" aria-label="Swipe to explore delivery and packaging">
   <!-- DELIVERY -->
   <section class="delivery-section" aria-labelledby="deliveryTitle">
     <div class="container">
@@ -837,6 +869,15 @@
     </div>
   </section>
 
+    </div>
+    <div class="fulfilment-slider__nav" aria-label="Choose delivery or packaging">
+      <button type="button" aria-current="true" onclick="document.getElementById('fulfilmentTrack').scrollTo({left:0,behavior:'smooth'})">1 · Delivery</button>
+      <button type="button" aria-current="false" onclick="var t=document.getElementById('fulfilmentTrack');t.scrollTo({left:t.clientWidth,behavior:'smooth'})">2 · Packaging</button>
+    </div>
+  </div>
+  <script>
+  (function(){var t=document.getElementById('fulfilmentTrack');var b=t.parentElement.querySelectorAll('.fulfilment-slider__nav button');t.addEventListener('scroll',function(){var n=t.scrollLeft>t.clientWidth/2?1:0;b.forEach(function(el,i){el.setAttribute('aria-current',String(i===n));});},{passive:true});})();
+  </script>
   <!-- RECONSTITUTION CALCULATOR -->
   <div id="homeReconstitutionMount"></div>
   <div class="recon-more"><div class="container"><a href="/reconstitution" onclick="showPage('reconstitution'); return false;">How the calculator works <span aria-hidden="true">→</span></a></div></div>
