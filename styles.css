@@ -6104,3 +6104,30 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #page-product .pdp-bundle-box__tiers--quantities { gap: 4px; }
   #page-product .pdp-bundle-box__tiers--quantities .pdp-bundle-option__discount { font-size: 11px; }
 }
+
+/* Mobile product proportions: reference-inspired spacing, existing brand typography. */
+@media (max-width: 768px) {
+  #page-product .product-page-grid { gap: 20px; }
+  #page-product .product-page-img { width: min(52vw, 260px); max-width: 100%; margin-inline: auto; border-radius: 10px; }
+  #page-product .product-page-info { min-width: 0; }
+  #page-product .product-page-heading { grid-template-columns: minmax(0,1fr) minmax(0, 38%); align-items: start; gap: 10px; }
+  #page-product .product-page-name { font-size: 24px; line-height: 1.15; }
+  #page-product .product-page-id { overflow-wrap: anywhere; }
+  #page-product .pdp-quality-badge { max-width: 100%; min-width: 0; padding: 6px 7px; align-self: start; }
+  #page-product .pdp-quality-badge span { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+  #page-product .pdp-quality-badge svg { width: 16px; height: 16px; }
+  #page-product .pdp-quality-badge small { font-size: 10px; }
+  #page-product .pdp-size-selector { margin: 16px 0; }
+  #page-product .pdp-size-selector--packs .pdp-pack-sizes { grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); gap: 4px; padding: 4px; }
+  #page-product .pdp-size-selector--packs .pdp-size-option span { min-height: 54px; padding: 6px 4px; }
+  #page-product .pdp-bundle-box { margin-bottom: 12px; }
+  #page-product .pdp-bundle-option__body { min-height: 58px; }
+  #page-product .pdp-addon { margin-bottom: 14px; border-radius: 12px; }
+  #page-product .product-page-purchase-panel { margin-bottom: 14px; }
+  #page-product .product-page-actions .btn { border-radius: 24px; }
+  #page-product .product-page-info-tabs { margin-top: 14px; }
+}
+@media (max-width: 360px) {
+  #page-product .product-page-heading { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  #page-product .pdp-quality-badge { justify-self: start; }
+}
