@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="PeptideLab Australia: browse product information, read research documentation guides, and find order, shipping and customer support." />
   <script id="pageStructuredData" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aupeptidelab.com/#organization","name":"PeptideLab","url":"https://aupeptidelab.com/","logo":"https://aupeptidelab.com/images/logo.jpg","email":"support@aupeptidelab.com"},{"@type":"WebSite","@id":"https://aupeptidelab.com/#website","name":"PeptideLab","url":"https://aupeptidelab.com/","publisher":{"@id":"https://aupeptidelab.com/#organization"}},{"@type":"WebPage","@id":"https://aupeptidelab.com/#webpage","url":"https://aupeptidelab.com/","name":"PeptideLab Australia | Research Information & Support","description":"PeptideLab Australia: browse product information, read research documentation guides, and find order, shipping and customer support.","isPartOf":{"@id":"https://aupeptidelab.com/#website"},"inLanguage":"en-AU"}]}</script>
   <!-- SEO:END -->
-  <link rel="stylesheet" href="/styles.css?v=52" />
+  <link rel="stylesheet" href="/styles.css?v=53" />
   <link rel="stylesheet" href="/giveaway.css?v=5" />
   <link rel="icon" type="image/png" href="/images/favicon.png?v=3" />
   <link rel="apple-touch-icon" href="/images/favicon.png?v=3" />
@@ -3203,7 +3203,7 @@ function makeCard(p, mini) {
       <a class="product-card__name product-card__open" href="/products/${PRODUCT_SLUGS[p.id]}" onclick="event.stopPropagation();if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;viewProduct('${p.id}');return false;">${p.name}${p.kind === 'syringes' ? '' : ` <span class="product-card__size">${hasOptions ? optionSizes : p.size}</span>`}</a>
       <div class="product-card__sub">${cardSummary}</div>
       <div class="product-card__price">${hasOptions ? `From ${fmtPrice(lowestPrice)}` : fmtPrice(p.price)}</div>
-      ${p.kind === 'syringes' ? '<div class="bundle-card-note">10-pack A$10 · 30-pack A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : mini || p.variantListing ? '' : '<div class="bundle-card-note">Bundle &amp; save up to 25%</div>'}
+      ${p.kind === 'syringes' ? '<div class="bundle-card-note bundle-card-note--packs">10-pack A$10 · 30-pack A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : mini || p.variantListing ? '' : '<div class="bundle-card-note">Bundle &amp; save up to 25%</div>'}
       ${low ? `<div class="product-card__low-stock">Only ${stock} left</div>` : ''}
       <div class="product-card__actions">
         <button class="product-card__action product-card__action--cart${oos ? ' product-card__action--notify' : ''}" onclick="event.stopPropagation();${oos ? `openRestockAlertById('${p.id}')` : hasOptions ? `viewProduct('${p.id}')` : `addToCart('${p.id}')`}">${oos ? 'Notify me' : p.kind === 'syringes' ? 'Choose pack' : 'Add to cart'}</button>
