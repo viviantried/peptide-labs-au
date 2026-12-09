@@ -5664,3 +5664,19 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 700px) {
   #page-home .buyer-card__purchase:not(.buyer-card__purchase--stacked) > div { display: none; }
 }
+
+
+/* Slightly taller, deeper-blue mobile navigation bar. */
+@media (max-width: 900px) {
+  .nav { background: #172237; }
+  .nav__inner { height: 80px; }
+  .nav__logo-name { color: #FFFFFF; }
+  .nav__mobile-toggle,
+  .nav__mobile-search {
+    background: #1D2B43;
+    border-color: #3A4C66;
+    color: #FFFFFF;
+  }
+  .nav__mobile-toggle:hover,
+  .nav__mobile-search:hover { background: #243650; border-color: #607793; }
+}
