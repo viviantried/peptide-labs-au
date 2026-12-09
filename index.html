@@ -171,6 +171,14 @@
 #page-home > .hero-trust-strip .trust-badge svg{width:19px;height:19px}
 }
 </style>
+<style>
+#page-home > .hero-trust-strip .trust-strip__inner > .trust-badge {grid-column:auto!important;grid-row:1!important;min-width:0}
+#page-home > .hero-trust-strip .trust-strip__inner {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:column;gap:0}
+@media(max-width:768px){
+#page-home > .hero-trust-strip .trust-badge span{white-space:nowrap;font-size:clamp(9px,2.7vw,11px)}
+#page-home > .hero-trust-strip .trust-badge{padding-inline:2px}
+}
+</style>
 </head>
 <body>
 
