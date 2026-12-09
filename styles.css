@@ -5534,3 +5534,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #page-home .featured-products .product-card__body { padding: 9px; }
   #page-home .mobile-hero__main { padding-top: 18px; }
 }
+
+
+/* Tighter mobile gap after reviews. */
+@media (max-width: 700px) {
+  #page-home .orders-proof { padding-bottom: 0; }
+  #page-home .buyer-gallery { padding-bottom: 4px; }
+  #page-home .delivery-section { padding-top: 4px; }
+  #page-home .delivery-heading { margin-bottom: 8px; }
+}
