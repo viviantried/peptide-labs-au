@@ -5978,3 +5978,19 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     letter-spacing: -.035em;
   }
 }
+
+
+/* Match Popular Compounds to the blue, tracked research calculator label. */
+#page-home .featured-products__heading h1 {
+  color: #2E6D96;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+@media (max-width: 700px) {
+  #page-home .featured-products__heading h1 {
+    color: #2E6D96;
+    letter-spacing: .11em;
+  }
+}
