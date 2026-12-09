@@ -5927,3 +5927,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
   #page-home .mobile-hero__main > .container { min-height: 120px; }
 }
+
+
+/* Restore the previous mobile calculator choice button sizing. */
+@media (max-width: 700px) {
+  .recon-options span {
+    min-height: 42px;
+    padding: 6px 3px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .recon-options span { font-size: 11px; }
+}
