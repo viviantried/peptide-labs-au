@@ -5699,3 +5699,104 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .nav__mobile-toggle:hover,
   .nav__mobile-search:hover { background: #F5F7FA; border-color: #BCC8D5; }
 }
+
+
+/* Put the extra height and deep blue on the mobile hero, not the nav row. */
+@media (max-width: 900px) {
+  .nav { background: #FFFFFF; }
+  .nav__inner { height: 72px; }
+  .nav__logo-name { color: #000000; }
+  .nav__mobile-toggle,
+  .nav__mobile-search {
+    background: #FFFFFF;
+    border-color: #DDE5EE;
+    color: #000000;
+  }
+
+  #page-home .mobile-hero {
+    color: #FFFFFF;
+    background: linear-gradient(165deg, #1D2E49 0%, #101A2D 100%);
+  }
+  #page-home .mobile-hero__main {
+    min-height: 280px;
+    padding: 48px 0 56px;
+    text-align: center;
+  }
+  #page-home .mobile-hero__main > .container {
+    display: flex;
+    min-height: 176px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  #page-home .mobile-hero__eyebrow {
+    width: 100%;
+    margin: 0 0 10px;
+    color: #A9D7F2;
+    text-align: center;
+  }
+  #page-home .mobile-hero h2 {
+    max-width: 100%;
+    margin: 0 auto;
+    color: #FFFFFF;
+    text-align: center;
+  }
+}
+
+/* Mobile calculator: one aligned category row per setting. */
+@media (max-width: 700px) {
+  .recon-controls { width: 100%; gap: 8px; }
+  .recon-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    width: 100%;
+    min-width: 0;
+    min-inline-size: 0;
+    min-height: 62px;
+    padding: 8px 0;
+    border-bottom: 1px solid #E3E9F0;
+  }
+  .recon-field legend {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .recon-field .recon-starter-link {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    margin: 2px 0 0;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .recon-options {
+    display: grid;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+  }
+  .recon-options label { display: block; width: 100%; min-width: 0; }
+  .recon-options span {
+    display: flex;
+    width: 100%;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 2px;
+    font-size: clamp(10px, 3vw, 12px);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .recon-custom { grid-column: 1 / -1; width: 100%; margin-top: 6px; }
+}
