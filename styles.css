@@ -5917,3 +5917,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     letter-spacing: -.035em;
   }
 }
+
+
+/* Shorten the mobile hero by 35% while retaining centered copy. */
+@media (max-width: 900px) {
+  #page-home .mobile-hero__main {
+    min-height: 182px;
+    padding: 30px 0 32px;
+  }
+  #page-home .mobile-hero__main > .container { min-height: 120px; }
+}
