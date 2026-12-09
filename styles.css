@@ -5994,3 +5994,44 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     letter-spacing: .11em;
   }
 }
+
+
+/* Mobile calculator: full-width choice rows beneath each category label. */
+@media (max-width: 700px) {
+  #homeReconstitutionMount .recon-section .section-title,
+  #reconstitutionCalculatorMount .recon-section .section-title { margin-bottom: 14px; }
+  .recon-controls .recon-field {
+    display: block;
+    min-height: 0;
+    padding: 0 0 12px;
+    min-inline-size: 0;
+  }
+  .recon-controls .recon-field legend {
+    min-height: 0;
+    margin: 0 0 12px;
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .recon-controls .recon-options {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr)) minmax(48px,1.25fr);
+    width: 100%;
+    gap: 4px;
+  }
+  .recon-controls .recon-options label { width: 100%; min-width: 0; margin: 0; }
+  .recon-controls .recon-options span {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 4px 1px;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .recon-controls .recon-starter-link { margin-top: 8px; }
+}
+@media (max-width: 350px) {
+  #homeReconstitutionMount .recon-controls,
+  #reconstitutionCalculatorMount .recon-controls { grid-template-columns: minmax(0,1fr); }
+}
