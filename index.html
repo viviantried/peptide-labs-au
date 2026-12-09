@@ -126,6 +126,24 @@
 .about-visual > .about-research-note{margin-top:8px;padding:10px 12px;font-size:12px}
 }
 </style>
+<style>
+#page-shop .catalog-guide-link{display:inline-flex;align-items:center;gap:6px;color:#126396;font-weight:700;font-size:14px;min-height:44px;text-decoration:none}
+#page-shop .catalog-guide-link:hover{text-decoration:underline}
+@media(max-width:768px){
+#page-shop .collection-hero{padding:14px 0 0}
+#page-shop .collection-hero__title{font-size:23px;line-height:1.15;margin-bottom:6px}
+#page-shop .collection-hero__sub{font-size:12px;line-height:1.4}
+#page-shop .catalog-guide-link{font-size:13px;min-height:36px}
+#page-shop .shop-products-section{padding-top:8px}
+#page-shop .collection-filter-bar{gap:8px;margin-bottom:14px}
+#page-shop .collection-filter-count{font-size:12px}
+#page-shop .collection-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
+#page-shop .collection-filters .filter-btn{justify-content:center;min-width:0;min-height:36px;padding:6px 3px;gap:3px;font-size:clamp(10px,2.9vw,12px);white-space:nowrap}
+#page-shop .collection-filters .filter-count{font-size:.85em}
+#page-shop #shopGrid{gap:10px}
+}
+@media(max-width:340px){#page-shop .collection-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 
@@ -1035,6 +1053,7 @@
     <div class="container">
       <h1 class="collection-hero__title">Research Compound Catalog</h1>
       <p class="collection-hero__sub">Browse available research compounds. Free standard shipping on orders of $200 AUD or more.</p>
+      <a class="catalog-guide-link" href="/research-guides" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('guides');return false;">Research Guides · Compound information <span aria-hidden="true">→</span></a>
     </div>
   </div>
   <section class="section shop-products-section" style="background:var(--body-bg)">
