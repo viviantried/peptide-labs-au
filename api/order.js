@@ -24,6 +24,7 @@ const RESEND_AUDIENCE   = process.env.RESEND_AUDIENCE_ID || process.env.resend_a
 const pricing = require('../checkout-pricing');
 const PRODUCT_CATALOG = pricing.PRODUCT_MAP;
 const PROMO_CODES = {
+  FIRST: { type:'percent', value:10 },
   VIVIAN: { type:'percent', value:10 },
   TIKTOK: { type:'percent', value:10 },
   INSTA:  { type:'percent', value:10 },
