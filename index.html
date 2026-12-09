@@ -78,6 +78,19 @@
  #page-home .fulfilment-slider__nav button[aria-current="true"] { background:#172237;color:#fff;border-color:#172237; }
 }
 </style>
+<style>
+.recon-note--mobile-home,.recon-more__mobile {display:none}
+@media(max-width:768px){
+ #homeReconstitutionMount .recon-starter-link,#homeReconstitutionMount .recon-stats,#homeReconstitutionMount .recon-note:not(.recon-note--mobile-home){display:none}
+ #homeReconstitutionMount .recon-note--mobile-home{display:block;margin-top:10px}
+ #homeReconstitutionMount .recon-controls .recon-field legend{min-height:0;margin-bottom:10px}
+ #homeReconstitutionMount .recon-grid{gap:14px}
+ #homeReconstitutionMount .recon-syringe{max-height:100px}
+ #page-home > .recon-more .recon-more__desktop{display:none}
+ #page-home > .recon-more .recon-more__mobile{display:inline}
+ #page-home > .recon-more a{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d6dfe8;border-radius:12px;padding:10px 14px;font-weight:700}
+}
+</style>
 </head>
 <body>
 
@@ -735,6 +748,7 @@
             <p id="reconError" class="recon-error" hidden></p>
           </div>
           <p class="recon-note">U-100 scale: 100 units = 1 mL. Assumes the entered volume is the final solution volume. For laboratory calculations only; this tool does not establish a dose, diluent suitability, or a preparation protocol.</p>
+          <p class="recon-note recon-note--mobile-home">Laboratory calculations only. Not a dosing or preparation guide.</p>
         </div>
       </div>
     </div>
@@ -880,7 +894,7 @@
   </script>
   <!-- RECONSTITUTION CALCULATOR -->
   <div id="homeReconstitutionMount"></div>
-  <div class="recon-more"><div class="container"><a href="/reconstitution" onclick="showPage('reconstitution'); return false;">How the calculator works <span aria-hidden="true">→</span></a></div></div>
+  <div class="recon-more"><div class="container"><a href="/reconstitution" onclick="showPage('reconstitution'); return false;"><span class="recon-more__desktop">How the calculator works</span><span class="recon-more__mobile">View full calculator &amp; information</span> <span aria-hidden="true">→</span></a></div></div>
 
   <!-- DISCLAIMER -->
   <section class="section--sm research-notice-section" style="background:var(--body-bg)">
