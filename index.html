@@ -610,7 +610,7 @@
       <div class="desktop-hero__inner">
         <div class="desktop-hero__content">
           <div class="desktop-hero__eyebrow">Research Peptides</div>
-          <h2 id="desktopHeroTitle">The Standard for Research-Grade Peptide Supply</h2>
+          <h2 id="desktopHeroTitle">research peptides, shipped today</h2>
           <p>Research compounds with straightforward ordering and local support.</p>
           <div class="hero-finder desktop-hero__finder" role="search">
             <div class="hero-finder__search">
@@ -640,9 +640,22 @@
   <section class="mobile-hero" aria-labelledby="mobileHeroTitle">
     <div class="mobile-hero__main">
       <div class="container">
-        <p class="mobile-hero__eyebrow">Research use only</p>
-        <h2 id="mobileHeroTitle"><span>Laboratory Grade</span> <span>Research Peptides</span></h2>
-        <p class="mobile-hero__intro">Search by compound or browse current pricing and availability.</p>
+        <div class="mobile-hero__split">
+          <div class="mobile-hero__copy">
+            <p class="mobile-hero__eyebrow">Research use only</p>
+            <h2 id="mobileHeroTitle">research peptides,<br>shipped today</h2>
+          </div>
+          <img class="mobile-hero__products" src="/images/hero-peptide-vials-navy.webp" width="1400" height="788" fetchpriority="high" decoding="async" alt="PeptideLab research vials: GHK-Cu, Retatrutide and BPC-157">
+        </div>
+        <div class="mobile-hero__actions">
+          <button type="button" class="mobile-hero__shop" onclick="showPage('shop')">Shop all compounds <span aria-hidden="true">→</span></button>
+          <button type="button" class="mobile-hero__search" onclick="openSiteSearch()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg><span>Search a compound</span></button>
+        </div>
+        <div class="mobile-hero__chips" aria-label="Popular compounds">
+          <button type="button" onclick="selectHeroProduct('PL-001')">Retatrutide</button>
+          <button type="button" onclick="selectHeroProduct('PL-002')">BPC-157</button>
+          <button type="button" onclick="selectHeroProduct('PL-012')">GHK-Cu</button>
+        </div>
       </div>
     </div>
   </section>
@@ -695,9 +708,9 @@
             <path d="M538 80h50M537 38v84M590 52v56" stroke="#9AA6B4" stroke-width="9" stroke-linecap="round"/>
           </svg>
           <div class="recon-output" role="status" aria-live="polite" aria-atomic="true">
-            <p class="recon-output-label">Volume for your target amount</p>
+            <p class="recon-output-label">Target volume</p>
             <div class="recon-value"><strong id="reconUnits">10</strong><span>units</span><small id="reconMl">0.100 mL</small></div>
-            <dl class="recon-stats"><div><dt>Concentration</dt><dd id="reconConcentration">5.00 mg/mL</dd></div><div><dt>Full research aliquots per vial</dt><dd id="reconAliquots">20</dd></div></dl>
+            <dl class="recon-stats"><div><dt>Concentration</dt><dd id="reconConcentration">5.00 mg/mL</dd></div><div><dt>Aliquots per vial</dt><dd id="reconAliquots">20</dd></div></dl>
             <p id="reconError" class="recon-error" hidden></p>
           </div>
           <p class="recon-note">U-100 scale: 100 units = 1 mL. Assumes the entered volume is the final solution volume. For laboratory calculations only; this tool does not establish a dose, diluent suitability, or a preparation protocol.</p>
@@ -1405,7 +1418,7 @@
     <header class="mix-bundle-header">
       <div class="mix-bundle-kicker">MIX &amp; MATCH · 25% OFF</div>
       <h2 id="mixBundleTitle">Build your 10-vial set</h2>
-      <p>Choose any 10 available research vials and strengths, including repeats.</p>
+      <p>Choose any 10 vials.</p>
       <div class="mix-bundle-progress"><strong id="mixBundleCount" role="status" aria-live="polite" aria-atomic="true">0 of 10 selected</strong><span id="mixBundleRemaining">Choose 10 vials</span></div>
       <div class="mix-bundle-track" id="mixBundleProgressbar" role="progressbar" aria-label="10-vial set progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="mixBundleFill"></span></div>
     </header>
@@ -3176,6 +3189,9 @@ function makeCard(p, mini) {
     : p.badgeHot ? 'product-card__badge product-card__badge--hot'
     : p.badge === 'In Stock' ? 'product-card__badge product-card__badge--instock'
     : 'product-card__badge';
+  const cardSummary = p.kind === 'syringes' ? '1mL · 31G × 8mm'
+    : p.kind === 'kit' ? 'BAC Water · 4 syringes · 4 wipes'
+    : p.purity || '';
   return `<div class="product-card${oos ? ' product-card--oos' : ''}" onclick="viewProduct('${p.id}')">
     <div class="product-card__img">
       ${badgeLabel ? `<span class="${badgeClass}">${badgeLabel}</span>` : ''}
@@ -3185,9 +3201,9 @@ function makeCard(p, mini) {
     </div>
     <div class="product-card__body">
       <a class="product-card__name product-card__open" href="/products/${PRODUCT_SLUGS[p.id]}" onclick="event.stopPropagation();if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;viewProduct('${p.id}');return false;">${p.name}${p.kind === 'syringes' ? '' : ` <span class="product-card__size">${hasOptions ? optionSizes : p.size}</span>`}</a>
-      <div class="product-card__sub">${p.desc.split(/(?<=\.)\s+/)[0]}</div>
+      <div class="product-card__sub">${cardSummary}</div>
       <div class="product-card__price">${hasOptions ? `From ${fmtPrice(lowestPrice)}` : fmtPrice(p.price)}</div>
-      ${p.kind === 'syringes' ? '<div class="bundle-card-note">10 pack · A$10 / 30 pack · A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : mini || p.variantListing ? '' : '<div class="bundle-card-note">Bundle &amp; save up to 25%</div>'}
+      ${p.kind === 'syringes' ? '<div class="bundle-card-note">10-pack A$10 · 30-pack A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : mini || p.variantListing ? '' : '<div class="bundle-card-note">Bundle &amp; save up to 25%</div>'}
       ${low ? `<div class="product-card__low-stock">Only ${stock} left</div>` : ''}
       <div class="product-card__actions">
         <button class="product-card__action product-card__action--cart${oos ? ' product-card__action--notify' : ''}" onclick="event.stopPropagation();${oos ? `openRestockAlertById('${p.id}')` : hasOptions ? `viewProduct('${p.id}')` : `addToCart('${p.id}')`}">${oos ? 'Notify me' : p.kind === 'syringes' ? 'Choose pack' : 'Add to cart'}</button>
@@ -3199,7 +3215,7 @@ function makeCard(p, mini) {
 function makeMixBundleCard(eager = false) {
   return `<div class="product-card mix-bundle-card" onclick="openMixBundleBuilder()">
     <div class="product-card__img mix-bundle-card__img"><span class="product-card__badge mix-bundle-card__badge">BUILD A SET</span><img class="product-card__photo" src="/images/hero-peptide-vials-soft-green.jpg" alt="Research vials for a mix and match set" loading="${eager ? 'eager' : 'lazy'}" decoding="async"></div>
-    <div class="product-card__body"><button type="button" class="product-card__name product-card__open" onclick="event.stopPropagation();openMixBundleBuilder()">Mix &amp; Match 10-Vial Set</button><div class="product-card__sub">Choose any 10 available research vials and strengths, including repeats.</div><div class="product-card__price">Save 25%</div><div class="bundle-card-note">Compared with the selected vials' individual prices</div><div class="product-card__actions"><button type="button" class="product-card__action product-card__action--cart" onclick="event.stopPropagation();openMixBundleBuilder()">Build set</button></div></div>
+    <div class="product-card__body"><button type="button" class="product-card__name product-card__open" onclick="event.stopPropagation();openMixBundleBuilder()">Mix &amp; Match 10-Vial Set</button><div class="product-card__sub">Choose any 10 available research vials and strengths, including repeats.</div><div class="product-card__price">Save 25%</div><div class="bundle-card-note">Save vs individual prices.</div><div class="product-card__actions"><button type="button" class="product-card__action product-card__action--cart" onclick="event.stopPropagation();openMixBundleBuilder()">Build set</button></div></div>
   </div>`;
 }
 
