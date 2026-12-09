@@ -91,6 +91,17 @@
  #page-home > .recon-more a{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #d6dfe8;border-radius:12px;padding:10px 14px;font-weight:700}
 }
 </style>
+<style>
+@media(max-width:768px){
+#page-home .why-section .section-header{margin-bottom:18px}
+#page-home .why-section .section-title{font-size:26px;line-height:1.15}
+#page-home .why-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#page-home .why-card{padding:14px 12px;min-width:0}
+#page-home .why-card__icon{width:36px;height:36px;margin-bottom:10px}
+#page-home .why-card__title{font-size:14px;line-height:1.25;margin-bottom:6px}
+#page-home .why-card__text{font-size:12px;line-height:1.45}
+}
+</style>
 </head>
 <body>
 
@@ -909,19 +920,19 @@
     </div>
   </section>
 
-  <!-- ORDER ASSURANCE -->
+  <!-- WHY PEPTIDELAB -->
   <section class="section why-section" style="background:var(--body-bg)">
     <div class="container">
       <div class="section-header section-header--center">
-        <div class="section-label">Order assurance</div>
-        <h2 class="section-title">What happens after you place an order</h2>
-        <p class="section-sub">Your order is confirmed on screen. Bank-transfer details and a unique reference are shown after placement; dispatch follows payment clearance, and tracking is sent by email.</p>
+        <div class="section-label">Why PeptideLab</div>
+        <h2 class="section-title">Why researchers switch to PeptideLab</h2>
+        
       </div>
       <div class="why-grid">
-        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="why-card__title">Encrypted submission</div><p class="why-card__text">Order details are submitted through an encrypted connection and confirmed on screen.</p></div>
-        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg></div><div class="why-card__title">Payment instructions</div><p class="why-card__text">The bank-transfer amount, account details and unique order reference are shown after the order is placed.</p></div>
-        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></div><div class="why-card__title">Delivery choices</div><p class="why-card__text">Standard and express options, current prices and delivery estimates are shown during checkout.</p></div>
-        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></div><div class="why-card__title">Published support route</div><p class="why-card__text">Order and documentation enquiries are handled through the contact form or support email.</p></div>
+        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M8 15h8"/></svg></div><div class="why-card__title">Research-focused range</div><p class="why-card__text">A dedicated selection of laboratory research compounds.</p></div>
+        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/></svg></div><div class="why-card__title">Discreet packaging</div><p class="why-card__text">Unbranded outer packaging with email tracking.</p></div>
+        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h11v10H3z"/><path d="M14 10h4l3 3v4h-7z"/><circle cx="7" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></div><div class="why-card__title">Tracked delivery</div><p class="why-card__text">Australian and international shipping options.</p></div>
+        <div class="why-card"><div class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></div><div class="why-card__title">Customer support</div><p class="why-card__text">Assistance with orders and documentation enquiries.</p></div>
       </div>
     </div>
   </section>
@@ -3673,7 +3684,8 @@ function showPage(id, updateHistory = true) {
   const page = document.getElementById('page-'+id);
   if (page) {
     page.classList.add('active');
-    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    requestAnimationFrame(() => { if (page.classList.contains('active')) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
   }
   document.body.classList.toggle('product-page-active', id === 'product');
   document.querySelectorAll('.nav__link').forEach(l=>l.classList.remove('active'));
