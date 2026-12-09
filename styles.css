@@ -5577,3 +5577,26 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .recon-options { gap: 6px; }
   .recon-options span { font-size: 11px; }
 }
+
+
+/* Restore the original mobile header and remove the trust strip site-wide. */
+.trust-strip { display: none !important; }
+@media (max-width: 900px) {
+  .nav {
+    border-bottom: 1px solid #E3E9F0;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav__mobile-toggle,
+  .nav__mobile-search {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border: 1px solid #DDE5EE;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #26354B;
+  }
+  .nav__mobile-toggle svg,
+  .nav__mobile-search svg { width: 23px; height: 23px; }
+}
