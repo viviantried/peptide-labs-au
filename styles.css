@@ -6131,3 +6131,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #page-product .product-page-heading { grid-template-columns: minmax(0,1fr); gap: 8px; }
   #page-product .pdp-quality-badge { justify-self: start; }
 }
+
+/* Mobile homepage: concise review heading and breathing room before delivery. */
+@media (max-width: 700px) {
+  #page-home .orders-proof__heading > p { display: none; }
+  #page-home .orders-proof__header { margin-bottom: 18px; align-items: center; }
+  #page-home .orders-proof { padding-bottom: 12px; }
+  #page-home .delivery-section { padding-top: 16px; }
+}
