@@ -5660,3 +5660,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #page-home .delivery-section { padding-top: 4px; }
   #page-home .delivery-heading { margin-bottom: 8px; }
 }
+
+@media (max-width: 700px) {
+  #page-home .buyer-card__purchase:not(.buyer-card__purchase--stacked) > div { display: none; }
+}
