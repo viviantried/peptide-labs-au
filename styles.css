@@ -5940,3 +5940,41 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 380px) {
   .recon-options span { font-size: 11px; }
 }
+
+
+/* Trim the mobile hero by another 35% and unify section heading treatment. */
+@media (max-width: 900px) {
+  #page-home .mobile-hero__main {
+    min-height: 118px;
+    padding: 10px 0 12px;
+  }
+  #page-home .mobile-hero__main > .container { min-height: 96px; }
+}
+#page-home .featured-products__heading h1,
+#page-home .orders-proof__heading h2,
+#page-home .recon-section .section-title,
+#homeReconstitutionMount .recon-section .section-title,
+#reconstitutionCalculatorMount .recon-section .section-title {
+  margin: 0;
+  color: #172237;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+@media (max-width: 700px) {
+  #page-home .featured-products__heading h1,
+  #page-home .orders-proof__heading h2,
+  #page-home .recon-section .section-title,
+  #homeReconstitutionMount .recon-section .section-title,
+  #reconstitutionCalculatorMount .recon-section .section-title {
+    margin: 0;
+    color: #172237;
+    font-family: var(--font-display);
+    font-size: clamp(22px, 6vw, 26px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+}
