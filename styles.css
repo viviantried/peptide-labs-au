@@ -5680,3 +5680,22 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .nav__mobile-toggle:hover,
   .nav__mobile-search:hover { background: #243650; border-color: #607793; }
 }
+
+
+/* Mobile logo row: white surface with black branding and icons. */
+@media (max-width: 900px) {
+  .nav {
+    background: #FFFFFF;
+    border-bottom-color: #E3E9F0;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav__logo-name { color: #000000; }
+  .nav__mobile-toggle,
+  .nav__mobile-search {
+    background: #FFFFFF;
+    border-color: #DDE5EE;
+    color: #000000;
+  }
+  .nav__mobile-toggle:hover,
+  .nav__mobile-search:hover { background: #F5F7FA; border-color: #BCC8D5; }
+}
