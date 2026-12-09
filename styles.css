@@ -5600,3 +5600,63 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .nav__mobile-toggle svg,
   .nav__mobile-search svg { width: 23px; height: 23px; }
 }
+
+
+/* Mobile review cards use a compact, uniform product thumbnail row. */
+@media (max-width: 700px) {
+  #page-home .buyer-gallery {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+    padding-bottom: 4px;
+  }
+  #page-home .buyer-card {
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    align-self: stretch;
+    flex-direction: column;
+  }
+  #page-home .buyer-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    padding: 12px;
+  }
+  #page-home .buyer-card__purchase {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    align-content: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 7px;
+  }
+  #page-home .buyer-card__purchase small,
+  #page-home .buyer-card__purchase strong {
+    display: none !important;
+  }
+  #page-home .buyer-card__purchase-item {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-width: 0;
+    gap: 0;
+  }
+  #page-home .buyer-card__purchase > img,
+  #page-home .buyer-card__purchase-item img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    flex: 0 0 28px;
+    object-fit: contain;
+    border-radius: 5px;
+  }
+}
+@media (max-width: 700px) {
+  #page-home .orders-proof { padding-bottom: 0; }
+  #page-home .buyer-gallery { margin-bottom: 0; }
+  #page-home .delivery-section { padding-top: 4px; }
+  #page-home .delivery-heading { margin-bottom: 8px; }
+}
