@@ -5209,3 +5209,26 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media(max-width:850px){.home-newsletter .newsletter-panel{grid-template-columns:1fr;gap:24px;padding:32px}}
 @media(max-width:480px){.home-newsletter .newsletter-panel{padding:28px 22px;border-radius:24px}.home-newsletter .newsletter-form__row{grid-template-columns:1fr}.home-newsletter .newsletter-form__row button{width:100%}}
 #page-home .home-newsletter .newsletter-panel .section-label { color:#DCE3FF !important; }
+
+/* Compact homepage delivery and brand-matched subscriber offer */
+.delivery-section { padding:32px 0; }
+.delivery-heading { margin-bottom:18px; }
+.delivery-eyebrow { margin-bottom:8px; }
+.delivery-heading h2 { font-size:clamp(26px,3vw,40px); }
+.delivery-card { padding:22px 24px; border-radius:18px; }
+.delivery-card__top { margin-bottom:12px; }
+.delivery-icon { width:38px; height:38px; border-radius:12px; font-size:22px; }
+.delivery-card h3 { font-size:19px; margin-bottom:8px; }
+.delivery-estimate { font-size:30px; margin-bottom:16px; }
+.delivery-card ul { gap:7px; font-size:13px; }
+.delivery-footer { margin-top:14px; justify-content:flex-end; }
+.home-newsletter { background:#F7F9FB; }
+.home-newsletter .newsletter-panel { background:#EFF6FC; background-image:none; border:1px solid #D8E5F0; border-radius:22px; box-shadow:0 10px 28px #1B273C08; }
+#page-home .home-newsletter .newsletter-panel .section-label { color:#126396 !important; }
+#page-home .home-newsletter .newsletter-panel .section-title { color:#1B273C; }
+.home-newsletter .newsletter-panel__copy > p { color:#526176; }
+.home-newsletter .newsletter-form__row input { border:1px solid #B7C7D5; }
+.home-newsletter .newsletter-form__row button { background:#176B52; }
+.home-newsletter .newsletter-form__row button:hover { background:#115A44; }
+.home-newsletter .newsletter-consent,.home-newsletter .newsletter-form__privacy,.home-newsletter .newsletter-form__privacy a { color:#405066; }
+@media(max-width:700px){.delivery-section{padding:24px 0}.delivery-grid{gap:12px}.delivery-card{padding:16px 18px}.delivery-card__top{margin-bottom:8px}.delivery-estimate{font-size:26px;margin-bottom:10px}.delivery-card ul{font-size:12px;gap:5px}.delivery-heading h2{font-size:26px}.delivery-footer{margin-top:10px}}

@@ -41,7 +41,7 @@ const SHIPPING_PROTECTION_PRICE = 5;
 
 function shippingOptions(country) {
   if (country === 'AU') return [
-    { id:'au-std', label:'Standard · 3–7 business days', price:10 },
+    { id:'au-std', label:'Standard · 1–3 business days', price:10 },
     { id:'au-exp', label:'Express · 1–3 business days', price:15 },
   ];
   if (country === 'NZ') return [
