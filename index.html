@@ -1058,7 +1058,7 @@
   <div class="collection-hero">
     <div class="container">
       <h1 class="collection-hero__title">Research Compound Catalog</h1>
-      <p class="collection-hero__sub">Browse available research compounds. Free standard shipping on orders of $200 AUD or more.</p>
+      <p class="collection-hero__sub">Free standard shipping on orders of $200 AUD or more.</p>
       <a class="catalog-guide-link" href="/research-guides" onclick="if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;showPage('guides');return false;">Research Guides · Compound information <span aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -3335,7 +3335,7 @@ function renderFeatured() {
 // One merchandising order for the catalogue and the set builder; variants stay together.
 const CATALOGUE_PRIORITY = ['Retatrutide', 'GHK-Cu', 'Tesamorelin', 'BPC-157', 'CJC-1295 (No DAC) + Ipamorelin', 'KLOW'];
 function catalogueProducts(products) {
-  const rank = p => p.category === 'accessories' ? 100 : CATALOGUE_PRIORITY.includes(p.name) ? CATALOGUE_PRIORITY.indexOf(p.name) : 50;
+  const rank = p => p.id === 'PL-015' ? 99 : p.category === 'accessories' ? 100 : CATALOGUE_PRIORITY.includes(p.name) ? CATALOGUE_PRIORITY.indexOf(p.name) : 50;
   return [...products].sort((a, b) => rank(a) - rank(b) || (a.variantGroup && a.variantGroup === b.variantGroup ? parseFloat(a.size) - parseFloat(b.size) : 0));
 }
 function renderShop(filter) {
