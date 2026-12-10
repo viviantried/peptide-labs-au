@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="PeptideLab Australia: browse product information, read research documentation guides, and find order, shipping and customer support." />
   <script id="pageStructuredData" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aupeptidelab.com/#organization","name":"PeptideLab","url":"https://aupeptidelab.com/","logo":"https://aupeptidelab.com/images/logo.jpg","email":"support@aupeptidelab.com"},{"@type":"WebSite","@id":"https://aupeptidelab.com/#website","name":"PeptideLab","url":"https://aupeptidelab.com/","publisher":{"@id":"https://aupeptidelab.com/#organization"}},{"@type":"WebPage","@id":"https://aupeptidelab.com/#webpage","url":"https://aupeptidelab.com/","name":"PeptideLab Australia | Research Information & Support","description":"PeptideLab Australia: browse product information, read research documentation guides, and find order, shipping and customer support.","isPartOf":{"@id":"https://aupeptidelab.com/#website"},"inLanguage":"en-AU"}]}</script>
   <!-- SEO:END -->
-  <link rel="stylesheet" href="/styles.css?v=72" />
+  <link rel="stylesheet" href="/styles.css?v=73" />
   <link rel="stylesheet" href="/giveaway.css?v=5" />
   <link rel="icon" type="image/png" href="/images/favicon.png?v=3" />
   <link rel="apple-touch-icon" href="/images/favicon.png?v=3" />
@@ -1152,7 +1152,7 @@
             </div>
           </div>
 
-          <div class="pdp-size-selector"><span>Size</span><strong id="pdpSize">—</strong><div id="pdpPackSizes" class="pdp-pack-sizes" hidden></div><small>One listed vial size</small></div>
+          <div class="pdp-size-selector"><span>Size</span><strong id="pdpSize">—</strong><div id="pdpPackSizes" class="pdp-pack-sizes" hidden></div><small class="pdp-size-hint--single">One listed size</small></div>
 
           <!-- Shared by every product; prices use the cart's discount rules. -->
           <fieldset class="pdp-bundle-box">
@@ -1192,7 +1192,7 @@
             <div class="tab-content" id="tab-shipping-info"><p><strong>Nationwide Australian delivery is available</strong>, with international shipping to New Zealand and selected destinations across North America, Europe and Asia. Choose your country at checkout to see the available services, exact price and delivery estimate.</p><p>Every order includes tracking and discreet, unmarked packaging. International customers are welcome; please confirm local import requirements before ordering.</p></div>
           </div>
           <div class="product-disclaimer"><strong>Research Use Only — Important Notice</strong>Sold strictly for laboratory research purposes only. Not for human consumption, veterinary use, or clinical application. Not evaluated by any regulatory authority. Not intended to diagnose, treat, cure, or prevent any disease. By purchasing, buyer confirms they are a qualified researcher operating in compliance with all applicable laws.</div>
-          <div style="margin-top:24px;" id="pdpFaq"></div>
+          <div id="pdpFaq"></div>
         </div>
       </div>
     </div>
@@ -3502,9 +3502,11 @@ function viewProduct(id, updateHistory = true) {
   document.querySelector('.pdp-bundle-box').hidden = false;
   document.querySelector('.pdp-bundle-box__title').textContent = 'Quantity';
   document.querySelector('.pdp-size-selector').classList.add('pdp-size-selector--packs');
-  document.querySelector('.pdp-size-selector > small').textContent = p.kind === 'syringes'
+  const sizeHint = document.querySelector('.pdp-size-selector > small');
+  sizeHint.textContent = p.kind === 'syringes'
     ? `${fmtPrice(p.price / (p.id === 'PL-016' ? 10 : 30))} per syringe`
     : p.variantGroup === 'bac-water' ? 'Choose a vial size' : p.variantGroup ? 'Choose a vial strength' : 'One listed size';
+  sizeHint.classList.toggle('pdp-size-hint--single', p.kind !== 'syringes' && !p.variantGroup);
   document.getElementById('pdpSku').textContent = p.id.replace('PL-','');
   document.getElementById('pdpName').textContent = p.name + (p.variantListing ? ' ' + p.size : '');
   document.getElementById('pdpId').textContent = p.size + (p.category === 'accessories' ? ' · Laboratory Accessories · For Research Use Only' : ' · Research Compound · For Laboratory Use Only');
@@ -3539,8 +3541,8 @@ function viewProduct(id, updateHistory = true) {
     pdpVials.innerHTML = p.img
       ? `<img class="pdp-product-photo${p.kind === 'kit' ? ' pdp-product-photo--kit' : ''}"${vialPhotoAttributes(p)} src="${p.img}" alt="${p.kind === 'kit' ? 'PeptideLab BAC Water with two syringes and one alcohol wipe shown for illustration' : `${p.name} ${p.size}`}">`
       : `<div class="pdp-vials-wrap">
-          <div style="width:105px">${makeVialSVG(p)}</div>
-          <div style="width:78px;opacity:.72;transform:translateY(10px)">${makeVialSVG(p)}</div>
+          <div class="pdp-vials-wrap__primary">${makeVialSVG(p)}</div>
+          <div class="pdp-vials-wrap__secondary">${makeVialSVG(p)}</div>
         </div>`;
   }
   showPage('product', false);
@@ -3668,6 +3670,20 @@ function updatePdpMobileCta() {
   const price = currentProduct.price * quantity * (1 - (currentProduct.kind === 'syringes' ? 0 : getMultibuyDiscount(quantity))) + (water?.price || 0);
   button.textContent = `Add ${quantity} to Cart · ${fmtPrice(price)}`;
 }
+function avoidPdpQuantityOverlap() {
+  const bar = document.getElementById('pdpMobileCta');
+  if (!bar.getClientRects().length) return;
+  const barBounds = bar.getBoundingClientRect();
+  const quantityBounds = document.getElementById('pdpBundleTiers').getBoundingClientRect();
+  const overlaps = quantityBounds.bottom + 6 > barBounds.top && quantityBounds.top - 6 < barBounds.bottom;
+  bar.classList.toggle('pdp-mobile-cta--quantity-overlap', overlaps);
+}
+window.addEventListener('scroll', avoidPdpQuantityOverlap, { passive: true });
+window.addEventListener('resize', avoidPdpQuantityOverlap);
+window.visualViewport?.addEventListener('resize', avoidPdpQuantityOverlap);
+window.visualViewport?.addEventListener('scroll', avoidPdpQuantityOverlap);
+new ResizeObserver(avoidPdpQuantityOverlap).observe(document.querySelector('#page-product .product-page-grid'));
+
 function pdpMobileAddToCart() {
   if (!currentProduct) return;
   if (getStock(currentProduct.id) === 0 || restocking[currentProduct.id] === true) {
@@ -3775,6 +3791,7 @@ function showPage(id, updateHistory = true) {
     requestAnimationFrame(() => { if (page.classList.contains('active')) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
   }
   document.body.classList.toggle('product-page-active', id === 'product');
+  if (id === 'product') avoidPdpQuantityOverlap();
   document.querySelectorAll('.nav__link').forEach(l=>l.classList.remove('active'));
   const map = {shop:0,faq:1,contact:2,track:3};
   const links = document.querySelectorAll('.nav__link');
