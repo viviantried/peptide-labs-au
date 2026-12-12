@@ -6139,3 +6139,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   #page-home .orders-proof { padding-bottom: 12px; }
   #page-home .delivery-section { padding-top: 16px; }
 }
+
+/* Bundle thumbnail */
+.cart-item__img--bundle { background: #0D1C2F; }
+.cart-panel .cart-item__img--bundle { background: #0D1C2F; }
