@@ -22,7 +22,7 @@ const PRODUCTS = [
   { id:'PL-014', name:'BAC Water', size:'10ml', price:19, image:'/images/bac-water.jpg' },
   { id:'PL-020', name:'BAC Water', size:'3ml', price:10, image:'/images/bac-water-3ml.png', imageScale:1.07 },
   {"id": "PL-021", "name": "MOTS-C", "size": "10mg", "price": 90, "image": "/images/mots-c-10mg.png"},
-  {"id": "PL-022", "name": "KLOW", "size": "80mg", "price": 170, "image": "/images/klow-80mg.png"},
+  {"id": "PL-022", "name": "KLOW", "size": "80mg", "price": 170, "image": "/images/klow-80mg-blue.webp"},
   {"id": "PL-023", "name": "CJC-1295 (No DAC) + Ipamorelin", "size": "10mg", "price": 115, "image": "/images/cjc-1295-ipamorelin-10mg-v5.png"},
   { id:'PL-016', name:'Research Syringes', size:'10 pack', price:10, image:'/images/syringes-10-pack.png', accessory:true },
   { id:'PL-017', name:'Research Syringes', size:'30 pack', price:25, image:'/images/syringes-10-pack.png', accessory:true },
