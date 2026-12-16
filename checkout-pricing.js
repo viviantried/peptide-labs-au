@@ -27,7 +27,7 @@ const PRODUCTS = [
   { id:'PL-016', name:'Research Syringes', size:'10 pack', price:10, image:'/images/syringes-10-pack.png', accessory:true },
   { id:'PL-017', name:'Research Syringes', size:'30 pack', price:25, image:'/images/syringes-10-pack.png', accessory:true },
   { id:'PL-024', name:'Melatonin', size:'10mg', price:55, image:'/images/melatonin-10mg.jpg' },
-  { id:'PL-025', name:'KPV', size:'10mg', price:65, image:'/images/hero-vial.jpg' },
+  { id:'PL-025', name:'KPV', size:'10mg', price:65, image:'/images/kpv-10mg.jpg' },
   { id:'PL-015', name:'Research Starter Kit', size:'1 kit', price:25, image:'/images/research-starter-kit.webp' },
 ];
 
