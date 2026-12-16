@@ -103,5 +103,15 @@
     "stock": 10,
     "weekly_sold": 0,
     "restocking": false
+  },
+  "PL-024": {
+    "stock": 10,
+    "weekly_sold": 0,
+    "restocking": false
+  },
+  "PL-025": {
+    "stock": 10,
+    "weekly_sold": 0,
+    "restocking": false
   }
 }
