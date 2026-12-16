@@ -26,7 +26,7 @@ const PRODUCTS = [
   {"id": "PL-023", "name": "CJC-1295 (No DAC) + Ipamorelin", "size": "10mg", "price": 115, "image": "/images/cjc-1295-ipamorelin-10mg-v5.png"},
   { id:'PL-016', name:'Research Syringes', size:'10 pack', price:10, image:'/images/syringes-10-pack.png', accessory:true },
   { id:'PL-017', name:'Research Syringes', size:'30 pack', price:25, image:'/images/syringes-10-pack.png', accessory:true },
-  { id:'PL-024', name:'Melatonin', size:'10mg', price:55, image:'/images/hero-vial.jpg' },
+  { id:'PL-024', name:'Melatonin', size:'10mg', price:55, image:'/images/melatonin-10mg.jpg' },
   { id:'PL-025', name:'KPV', size:'10mg', price:65, image:'/images/hero-vial.jpg' },
   { id:'PL-015', name:'Research Starter Kit', size:'1 kit', price:25, image:'/images/research-starter-kit.webp' },
 ];
