@@ -199,6 +199,16 @@
 #page-home > .hero-trust-strip .trust-badge{min-height:44px;padding-block:3px;gap:3px}
 }
 </style>
+<style id="sale-ticker-style">
+.sale-ticker{overflow:hidden;padding:0;background:#171f33;color:#f5f7fb;text-align:left}
+.sale-ticker__motion{display:flex;width:max-content;animation:peptidelab-sale-scroll 34s linear infinite}
+.sale-ticker__group{display:flex;flex:none;align-items:center;gap:12px;padding:10px 32px 10px 12px;white-space:nowrap;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.045em;text-transform:uppercase}
+.sale-ticker__dot{width:9px;height:9px;border-radius:50%;background:#ff4057;box-shadow:0 0 0 6px rgba(255,64,87,.16);flex:none}
+.sale-ticker:hover .sale-ticker__motion{animation-play-state:paused}
+@keyframes peptidelab-sale-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.sale-ticker__group{padding-block:8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.sale-ticker__motion{animation:none;width:auto}.sale-ticker__group{white-space:normal;padding:8px 14px}.sale-ticker__group+.sale-ticker__group{display:none}}
+</style>
 </head>
 <body>
 
@@ -580,9 +590,12 @@
   </div>
 </dialog>
 <!-- ANNOUNCEMENT BAR -->
-<div class="announcement-bar">
-  <span class="announcement-bar__desktop"><strong>Free standard shipping available</strong><span>•</span>Standard and express delivery<span>•</span>Shipping worldwide</span>
-  <span class="announcement-bar__mobile"><strong>Free shipping over $200 AUD</strong> · Shipping worldwide</span>
+<div class="announcement-bar sale-ticker">
+  <span class="sr-only">End of year sale · Buy 1, get 1 free · No new batches until 2027. If products run out, they are out for the rest of the sale. Do not wait.</span>
+  <div class="sale-ticker__motion" aria-hidden="true">
+    <div class="sale-ticker__group"><i class="sale-ticker__dot"></i><b>End of year sale · Buy 1, get 1 free · No new batches until 2027. If products run out, they are out for the rest of the sale. Do not wait.</b></div>
+    <div class="sale-ticker__group"><i class="sale-ticker__dot"></i><b>End of year sale · Buy 1, get 1 free · No new batches until 2027. If products run out, they are out for the rest of the sale. Do not wait.</b></div>
+  </div>
 </div>
 
 <!-- NAVIGATION -->
