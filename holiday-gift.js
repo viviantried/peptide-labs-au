@@ -111,7 +111,7 @@
     if (loading || !token || !eligible()) return;
     loading = true; updateBoxes();
     try {
-      const response = await fetch('/api/holiday-gift', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,index})});
+      const response = await fetch('/api/public?route=holiday-gift', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,index})});
       if (!response.ok) throw new Error('Please close and reopen the gift picker.');
       const data = await response.json();
       if (!products[data.size]) throw new Error('Gift unavailable.');
@@ -145,7 +145,7 @@
     if (!token) {
       loading = true; updateBoxes();
       try {
-        const response = await fetch('/api/holiday-gift', {cache:'no-store'});
+        const response = await fetch('/api/public?route=holiday-gift', {cache:'no-store'});
         if (!response.ok) throw new Error('Holiday gifts are temporarily unavailable. Please try again.');
         token = (await response.json()).token;
         unavailable.clear();

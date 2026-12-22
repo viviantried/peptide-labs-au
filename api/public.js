@@ -5,6 +5,7 @@ const ROUTE_HANDLERS = Object.freeze({
   inventory: routes.inventory,
   'commas-status': routes.commasStatus,
   'commas-checkout': routes.commasCheckout,
+  'holiday-gift': routes.holidayGift,
 });
 
 module.exports = async function handler(req, res) {
