@@ -53,7 +53,7 @@ writeFileSync('robots.txt',`User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap:
 // Publish only browser assets. Server functions remain in the root api folder.
 rmSync('public', {recursive:true, force:true});
 mkdirSync('public', {recursive:true});
-for (const file of ['checkout-pricing.js','index.html','admin.html','card-checkout.html','styles.css','giveaway.css','giveaway.js','storefront-support.js','inventory.json','data','images','seo-pages','robots.txt','sitemap.xml']) {
+for (const file of ['checkout-pricing.js','holiday-gift.js','holiday-gift.css','index.html','admin.html','card-checkout.html','styles.css','giveaway.css','giveaway.js','storefront-support.js','inventory.json','data','images','seo-pages','robots.txt','sitemap.xml']) {
   if (existsSync(file)) cpSync(file, 'public/'+file, {recursive:true});
 }
 console.log(`Generated ${routes.length} routes and ${routes.filter(route=>!route.noindex).length} sitemap URLs.`);
