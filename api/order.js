@@ -22,6 +22,7 @@ const AIRTABLE_TOKEN    = process.env.AIRTABLE_TOKEN    || process.env.airtable_
 const AIRTABLE_BASE     = 'appwbIeYvWxx7R9Y8';
 const RESEND_AUDIENCE   = process.env.RESEND_AUDIENCE_ID || process.env.resend_audience_id;
 const pricing = require('../checkout-pricing');
+const holidayGift = require('../lib/holiday-gift');
 const PRODUCT_CATALOG = pricing.PRODUCT_MAP;
 const PROMO_CODES = {
   FIRST: { type:'percent', value:10 },
@@ -162,9 +163,9 @@ function validateAvailability(rawItems) {
   }
 }
 
-function calculateOrder(rawItems, country, shippingMethod, promoCode, shippingProtection = false) {
+function calculateOrder(rawItems, country, shippingMethod, promoCode, shippingProtection = false, giftSize = null) {
   const method = resolveShippingMethod(country, shippingMethod);
-  return pricing.calculate(rawItems, country, method.id, promoCode, shippingProtection);
+  return pricing.calculate(rawItems, country, method.id, promoCode, shippingProtection, giftSize);
 }
 
 async function sendEmail(to, subject, html, orderName, role) {
@@ -240,8 +241,9 @@ module.exports = async function handler(req, res) {
 
   let calculated;
   try {
-    if (!tracker.enabled()) validateAvailability(rawItems);
-    calculated = calculateOrder(rawItems, country, requestedShippingMethod, promoCode, shippingProtection);
+    calculated = calculateOrder(rawItems, country, requestedShippingMethod, promoCode, shippingProtection, holidayGift.resolve(req.body.giftSelection));
+    if (!tracker.enabled()) validateAvailability(calculated.items);
+    if (req.body.expectedTotalCents != null && req.body.expectedTotalCents !== calculated.amountCents) return res.status(409).json({error:'Your order total has changed. Refresh checkout and review the total.'});
   } catch {
     return res.status(400).json({ error: 'Invalid cart' });
   }
@@ -251,7 +253,7 @@ module.exports = async function handler(req, res) {
   if (tracker.enabled()) {
     const checkoutKey = req.body.checkoutKey || crypto.randomUUID();
     if (typeof checkoutKey !== 'string' || !/^[a-zA-Z0-9-]{20,100}$/.test(checkoutKey)) return res.status(400).json({error:'Invalid checkout reference'});
-    const details = { email,firstName,lastName,address1,address2:address2 || '',suburb,state:state || '',postcode,country,phone:phone || '',items,subtotal,shipping,discount,total,promoCode:promoCode || '',shippingMethod:shippingMethod || 'Standard',shippingProtection:hasShippingProtection,shippingProtectionPrice,paymentMethod,paymentLabel };
+    const details = { email,firstName,lastName,address1,address2:address2 || '',suburb,state:state || '',postcode,country,phone:phone || '',items,subtotal,shipping,discount,total,promoCode:calculated.appliedPromoCode,shippingMethod:shippingMethod || 'Standard',shippingProtection:hasShippingProtection,shippingProtectionPrice,paymentMethod,paymentLabel };
     try {
       let saved;
       for (let attempt = 0; ; attempt++) {
@@ -308,11 +310,11 @@ module.exports = async function handler(req, res) {
     'Email':email,
     'Phone':phone || '',
     'Address':`${address1}${address2 ? ', ' + address2 : ''}, ${suburb} ${state || ''} ${postcode}, ${country}`,
-    'Items':items.map(i => `${i.name}${i.size ? ` (${i.size})` : ''}${i.subscription ? ' [MONTHLY SUB]' : ''} x${i.qty} — A$${(i.price * i.qty).toFixed(2)}${i.selections ? ` [${i.selections.map(s => `${s.name} (${s.size}) x${s.qty}`).join(', ')}]` : ''}`).join('\n'),
+    'Items':items.map(i => `${i.name}${i.size ? ` (${i.size})` : ''}${i.gift ? ' [FREE GIFT]' : ''}${i.subscription ? ' [MONTHLY SUB]' : ''} x${i.qty} — A$${(i.price * i.qty).toFixed(2)}${i.selections ? ` [${i.selections.map(s => `${s.name} (${s.size}) x${s.qty}`).join(', ')}]` : ''}`).join('\n'),
     'Subtotal':Number(subtotal),
     'Bundle Tier':bundleTier || 'None',
     'Bundle Discount':mbD,
-    'Promo Code':promoCode || '',
+    'Promo Code':calculated.appliedPromoCode,
     'Promo Discount':promoD,
     'Discount':Number(discount) || 0,
     'Free Standard Shipping':gotFreeShipping ? 'Yes' : 'No',
