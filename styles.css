@@ -6239,3 +6239,30 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .telegram-join__claim { margin-left: 8px; background: #1c826b; }
 .telegram-join__instructions { margin-top: 12px !important; }
 @media (max-width:650px) { .telegram-join__claim { margin-left: 0; } }
+
+.telegram-join__benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #e2edf9;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.telegram-join__benefits li { position: relative; padding-left: 19px; }
+.telegram-join__benefits li::before {
+  content: "";
+  position: absolute;
+  top: .48em;
+  left: 0;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid #80d9c0;
+  border-bottom: 2px solid #80d9c0;
+  transform: rotate(-45deg);
+}
+@media (max-width: 650px) {
+  .telegram-join__benefits { grid-template-columns: 1fr; gap: 7px; font-size: 13px; }
+}
