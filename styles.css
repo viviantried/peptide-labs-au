@@ -6226,3 +6226,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 #page-contact .telegram-join { margin: 0 0 40px; }
 .telegram-join__copy h2 { margin: 0 0 10px; font-size: clamp(26px, 3.2vw, 38px); line-height: 1.2; color: inherit; }
+
+/* Keep the calculator information link before the Telegram invitation. */
+.recon-more--above-telegram { background: transparent; padding: 0; margin: 8px 0 0; border: 0; }
+.recon-more--above-telegram a { min-height: 44px; color: #126396; text-decoration: none; }
+.recon-more--above-telegram a:hover { text-decoration: underline; }
+.recon-more--above-telegram a:focus-visible { outline: 3px solid #39A9ED; outline-offset: 3px; border-radius: 4px; }
+#page-reconstitution .recon-more--above-telegram { display: none; }
+@media (max-width: 650px) { .recon-more--above-telegram { margin-top: 4px; } }
