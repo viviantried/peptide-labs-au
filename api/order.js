@@ -22,6 +22,7 @@ const AIRTABLE_TOKEN    = process.env.AIRTABLE_TOKEN    || process.env.airtable_
 const AIRTABLE_BASE     = 'appwbIeYvWxx7R9Y8';
 const RESEND_AUDIENCE   = process.env.RESEND_AUDIENCE_ID || process.env.resend_audience_id;
 const pricing = require('../checkout-pricing');
+const telegramDiscount = require('../lib/telegram-discount');
 const holidayGift = require('../lib/holiday-gift');
 const PRODUCT_CATALOG = pricing.PRODUCT_MAP;
 const PROMO_CODES = {
@@ -165,7 +166,10 @@ function validateAvailability(rawItems) {
 
 function calculateOrder(rawItems, country, shippingMethod, promoCode, shippingProtection = false, giftSize = null) {
   const method = resolveShippingMethod(country, shippingMethod);
-  return pricing.calculate(rawItems, country, method.id, promoCode, shippingProtection, giftSize);
+  const code = String(promoCode || '').trim().toUpperCase();
+  const telegramCode = code.startsWith('TG-');
+  if (telegramCode && !telegramDiscount.valid(code)) throw new Error('INVALID_TELEGRAM_CODE');
+  return pricing.calculate(rawItems, country, method.id, promoCode, shippingProtection, giftSize, telegramCode);
 }
 
 async function sendEmail(to, subject, html, orderName, role) {
@@ -244,7 +248,8 @@ module.exports = async function handler(req, res) {
     calculated = calculateOrder(rawItems, country, requestedShippingMethod, promoCode, shippingProtection, holidayGift.resolve(req.body.giftSelection));
     if (!tracker.enabled()) validateAvailability(calculated.items);
     if (req.body.expectedTotalCents != null && req.body.expectedTotalCents !== calculated.amountCents) return res.status(409).json({error:'Your order total has changed. Refresh checkout and review the total.'});
-  } catch {
+  } catch (error) {
+    if (error.message === 'INVALID_TELEGRAM_CODE') return res.status(400).json({error:'This Telegram code is invalid or expired.'});
     return res.status(400).json({ error: 'Invalid cart' });
   }
   const { items, subtotal, shipping, discount, total, mbDiscount, promoDiscount, shippingMethod, shippingProtection:hasShippingProtection, shippingProtectionPrice } = calculated;

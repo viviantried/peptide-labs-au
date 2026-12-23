@@ -6234,3 +6234,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .recon-more--above-telegram a:focus-visible { outline: 3px solid #39A9ED; outline-offset: 3px; border-radius: 4px; }
 #page-reconstitution .recon-more--above-telegram { display: none; }
 @media (max-width: 650px) { .recon-more--above-telegram { margin-top: 4px; } }
+
+[data-telegram-claim][hidden], [data-telegram-instructions][hidden] { display: none !important; }
+.telegram-join__claim { margin-left: 8px; background: #1c826b; }
+.telegram-join__instructions { margin-top: 12px !important; }
+@media (max-width:650px) { .telegram-join__claim { margin-left: 0; } }

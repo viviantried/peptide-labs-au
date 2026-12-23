@@ -29,6 +29,18 @@
   ],
   "rewrites": [
     {
+      "source": "/api/telegram-webhook",
+      "destination": "/api/public?route=telegram-webhook"
+    },
+    {
+      "source": "/api/telegram-offer",
+      "destination": "/api/public?route=telegram-offer"
+    },
+    {
+      "source": "/api/telegram-verify",
+      "destination": "/api/public?route=telegram-verify"
+    },
+    {
       "source": "/api/stock-alerts",
       "destination": "/api/tracker?stockAlerts=1"
     },

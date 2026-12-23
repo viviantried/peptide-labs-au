@@ -58,7 +58,7 @@ function shippingOptions(country) {
   ];
 }
 
-function calculate(rawItems, country, shippingId, promoCode, shippingProtection = false, giftSize = null) {
+function calculate(rawItems, country, shippingId, promoCode, shippingProtection = false, giftSize = null, verifiedTelegram = false) {
   if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > PRODUCTS.length + 1) throw new Error('INVALID_CART');
   const seen = new Set();
   const items = rawItems.map(item => {
@@ -94,8 +94,9 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
   if (giftRequested && !Object.hasOwn(GIFT_IDS, String(giftSize))) throw new Error('INVALID_GIFT');
   if (giftRequested && subtotal - bogoDiscount < GIFT_MINIMUM) throw new Error('GIFT_MINIMUM');
   const promotionExclusive = bogoDiscount > 0 || hasBundle || giftRequested;
-  const appliedPromoCode = !promotionExclusive && Object.hasOwn(PROMO_CODES, code) ? code : '';
-  const promoRate = appliedPromoCode ? PROMO_CODES[appliedPromoCode] : 0;
+  const telegramPromo = verifiedTelegram === true && /^TG-[A-Z0-9]{1,8}-[A-F0-9]{12}-[A-F0-9]{24}$/.test(code);
+  const appliedPromoCode = !promotionExclusive && (Object.hasOwn(PROMO_CODES, code) || telegramPromo) ? code : '';
+  const promoRate = appliedPromoCode ? (telegramPromo ? 10 : PROMO_CODES[appliedPromoCode]) : 0;
   const multibuyDiscount = 0;
   const promoDiscount = Math.round((subtotal - bogoDiscount) * promoRate) / 100;
   const gift = giftRequested ? { ...PRODUCT_MAP[GIFT_IDS[String(giftSize)]], originalPrice:PRODUCT_MAP[GIFT_IDS[String(giftSize)]].price, price:0, qty:1, gift:true } : null;
