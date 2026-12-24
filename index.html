@@ -661,15 +661,43 @@
 <section class="new-year-countdown" data-new-year-countdown data-deadline="2027-01-01T00:00:00+11:00" aria-label="Countdown to 2027">
   <div class="new-year-countdown__inner">
     <strong class="new-year-countdown__title">Countdown to 2027</strong>
-    <span class="new-year-countdown__clock" role="timer" aria-live="off" aria-label="Time until 2027 in Melbourne">
-      <span><b data-countdown-unit="days">–</b> days</span>
-      <span><b data-countdown-unit="hours">–</b> hrs</span>
-      <span><b data-countdown-unit="minutes">–</b> min</span>
-      <span><b data-countdown-unit="seconds">–</b> sec</span>
+    <span class="new-year-countdown__clock" role="timer" aria-live="off">
+      <span><b data-countdown-unit="days">07</b> days</span>
+      <span><b data-countdown-unit="hours">07</b> hrs</span>
+      <span><b data-countdown-unit="minutes">34</b> min</span>
+      <span><b data-countdown-unit="seconds">12</b> sec</span>
     </span>
-    <span class="new-year-countdown__zone">Melbourne time</span>
   </div>
 </section>
+<script>
+(() => {
+  const timer = document.querySelector('[data-new-year-countdown]');
+  if (!timer) return;
+  const deadline = 1798722000000;
+  let interval;
+  function update() {
+    const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    if (!seconds) {
+      timer.hidden = true;
+      if (interval) clearInterval(interval);
+      return;
+    }
+    const units = {
+      days: Math.floor(seconds / 86400),
+      hours: Math.floor(seconds / 3600) % 24,
+      minutes: Math.floor(seconds / 60) % 60,
+      seconds: seconds % 60
+    };
+    for (const [unit, value] of Object.entries(units)) {
+      const element = timer.querySelector('[data-countdown-unit="' + unit + '"]');
+      if (element) element.textContent = String(value).padStart(2, '0');
+    }
+  }
+  update();
+  if (!timer.hidden) interval = setInterval(update, 1000);
+  document.addEventListener('visibilitychange', update);
+})();
+</script>
 
 <div class="nav-drawer-backdrop" id="mobileMenuBackdrop" onclick="closeMobileMenu()" aria-hidden="true"></div>
 <aside class="nav__mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert>
@@ -4278,6 +4306,6 @@ loadInventory();
 <script src="/holiday-gift.js?v=1"></script>
 
 <script src="/telegram-offer.js?v=1"></script>
-<script src="/new-year-countdown.js?v=1" defer></script>
+
 </body>
 </html>
