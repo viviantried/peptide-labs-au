@@ -6284,3 +6284,22 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .new-year-countdown__clock b { font-size: 14px; }
   .new-year-countdown__zone { font-size: 10px; }
 }
+
+/* Countdown uses the sale banner's colours and typography. */
+.new-year-countdown { background: #171f33; color: #f5f7fb; border-bottom: 1px solid #30394e; }
+.new-year-countdown__inner { gap: 12px; padding: 8px 14px; flex-wrap: nowrap; }
+.new-year-countdown__dot { width: 9px; height: 9px; flex: none; border-radius: 50%; background: #ff4057; box-shadow: 0 0 0 6px rgba(255,64,87,.16); }
+.new-year-countdown__title { color: #f5f7fb; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .045em; white-space: nowrap; }
+.new-year-countdown__clock { gap: 8px; border: 1px solid #39435a; background: #202a40; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+.new-year-countdown__clock > span { display: inline-flex; align-items: baseline; gap: 2px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.new-year-countdown__clock b { color: #f5f7fb; font-size: 19px; line-height: 1.2; font-weight: 800; }
+.new-year-countdown__clock .new-year-countdown__unit { color: #ff7180; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+@media (max-width: 600px) {
+  .new-year-countdown__inner { gap: 8px; padding: 7px 10px; }
+  .new-year-countdown__title { font-size: 11px; }
+  .new-year-countdown__clock { gap: 5px; padding: 4px 8px; }
+  .new-year-countdown__clock b { font-size: 16px; }
+}
+
+.new-year-countdown__clock .new-year-countdown__unit { padding: 0; border: 0; border-radius: 0; background: transparent; }
+@media (max-width: 600px) { .new-year-countdown__clock .new-year-countdown__unit { padding: 0; } }
