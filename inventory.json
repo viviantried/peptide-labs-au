@@ -65,9 +65,9 @@
     "restocking": false
   },
   "PL-013": {
-    "stock": 0,
+    "stock": 10,
     "weekly_sold": 0,
-    "restocking": true
+    "restocking": false
   },
   "PL-014": {
     "stock": 70,
