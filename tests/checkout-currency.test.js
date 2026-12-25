@@ -110,3 +110,8 @@ test('10-vial sets accept every peptide strength at its canonical AUD price',()=
   assert.equal(order.amountCents,127125);assert.equal(order.multibuyDiscount,0);
   assert.deepEqual(require('../lib/tracker').quantities(order.items),{'PL-018':2,'PL-001':3,'PL-019':5});
 });
+
+test('Australian standard and express shipping show distinct delivery estimates',()=>{
+  assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'AU','au-std').shippingMethod,'Standard · 3–7 business days');
+  assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'AU','au-exp').shippingMethod,'Express · 1–3 business days');
+});

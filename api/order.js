@@ -39,8 +39,8 @@ const SUPPORTED_COUNTRIES = new Set([
 ]);
 const SHIPPING_ZONES = {
   AU: [
-    { id:'au-std', kind:'standard', price:10, label:'Standard — Australia Post (1–3 business days)' },
-    { id:'au-exp', kind:'express',  price:15, label:'Express — Australia Post Express (1–2 business days)' },
+    { id:'au-std', kind:'standard', price:10, label:'Standard — Australia Post (3–7 business days)' },
+    { id:'au-exp', kind:'express',  price:15, label:'Express — Australia Post Express (1–3 business days)' },
   ],
   NZ: [
     { id:'nz-std', kind:'standard', price:15, label:'Standard — Aust. Post International (6–12 business days)' },
