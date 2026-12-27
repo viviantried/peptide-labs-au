@@ -50,6 +50,27 @@ async function newsletterContacts(req,res) {
   }
 }
 
+// Keep payment classification consistent for the list, filters and CSV export.
+const paymentTypeSql = `CASE
+  WHEN lower(coalesce(details->>'paymentMethod','')) IN ('commas','card','international_card','card payment') THEN 'commas'
+  WHEN lower(coalesce(details->>'paymentMethod','')) IN ('aud','intl','bank','bank_transfer','bank transfer','wise','revolut') THEN 'bank'
+  WHEN lower(coalesce(details->>'paymentLabel','')) LIKE '%commas%' OR lower(coalesce(details->>'paymentLabel','')) LIKE '%card payment%' THEN 'commas'
+  WHEN lower(coalesce(details->>'paymentLabel','')) LIKE '%transfer%' OR lower(coalesce(details->>'paymentLabel','')) LIKE '%wise%' OR lower(coalesce(details->>'paymentLabel','')) LIKE '%revolut%' THEN 'bank'
+  WHEN jsonb_typeof(details->'commas')='object' THEN 'commas'
+  ELSE 'unknown' END`;
+
+function readCursor(raw) {
+  if (typeof raw !== 'string' || raw.length > 300) return null;
+  try {
+    const [at,id]=JSON.parse(Buffer.from(raw,'base64url').toString('utf8'));
+    if (typeof at !== 'string' || !Number.isFinite(Date.parse(at)) || typeof id !== 'string' || !/^PL-\d{5}$/.test(id)) return null;
+    return [at,id];
+  } catch { return null; }
+}
+function writeCursor(order) {
+  return Buffer.from(JSON.stringify([order.created_at,order.id])).toString('base64url');
+}
+
 module.exports = async function(req,res) {
   if (req.query?.stockAlerts==='1') return require('../lib/stock-alert-handler')(req,res);
   res.setHeader('Cache-Control','no-store');
@@ -61,11 +82,23 @@ module.exports = async function(req,res) {
     if (req.method==='GET') {
       const inventory = await store.inventory();
       const stockAlerts = await require('../lib/low-stock-alerts').status().catch(()=>({unavailable:true}));
-      const limit = req.query?.export==='1' ? 10000 : 500;
-      const orders = await store.query('SELECT id,created_at,expires_at,status,details,emails,tracking,carrier FROM pl_orders ORDER BY created_at DESC LIMIT $1',[limit]);
+      const exporting = req.query?.export==='1';
+      const payment = exporting ? '' : (req.query?.payment || '');
+      if (!['','commas','bank','unknown'].includes(payment)) return res.status(400).json({error:'Invalid payment filter.'});
+      const cursor = !exporting && req.query?.cursor ? readCursor(req.query.cursor) : null;
+      if (!exporting && req.query?.cursor && !cursor) return res.status(400).json({error:'Invalid order cursor.'});
+      const limit = exporting ? 10000 : 500;
+      const ordersPage = await store.query(`SELECT id,created_at,expires_at,status,details,emails,tracking,carrier,${paymentTypeSql} AS payment_type
+        FROM pl_orders WHERE ($1::text='' OR (${paymentTypeSql})=$1)
+        AND ($2::timestamptz IS NULL OR (created_at,id)<($2::timestamptz,$3::text))
+        ORDER BY created_at DESC,id DESC LIMIT $4`,[payment,cursor?.[0] || null,cursor?.[1] || null,exporting?limit:limit+1]);
+      const hasMore = !exporting && ordersPage.length>limit;
+      const orders = ordersPage.slice(0,limit);
+      const nextCursor = hasMore ? writeCursor(orders.at(-1)) : null;
+      const [paymentCount] = payment ? await store.query(`SELECT count(*)::int AS total FROM pl_orders WHERE (${paymentTypeSql})=$1`,[payment]) : [{total:null}];
       const [counts] = await store.query(`SELECT count(*)::int AS total, count(*) FILTER (WHERE status='pending')::int AS pending, count(*) FILTER (WHERE status='paid')::int AS paid, count(*) FILTER (WHERE emails->>'customer' IN ('failed','pending') OR emails->>'owner' IN ('failed','pending') OR emails->>'tracking'='failed')::int AS email_issues FROM pl_orders`);
       const events = await store.query('SELECT * FROM pl_events ORDER BY id DESC LIMIT 50');
-      return res.status(200).json({orders,inventory,counts,events,stockAlerts,checkedAt:new Date().toISOString(),limit});
+      return res.status(200).json({orders,inventory,counts,events,stockAlerts,nextCursor,filteredTotal:paymentCount.total ?? counts.total,checkedAt:new Date().toISOString(),limit});
     }
     if (req.method!=='POST') return res.status(405).json({error:'Method not allowed'});
     const b=req.body || {};
