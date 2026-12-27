@@ -1,4 +1,5 @@
 const store = require('../lib/tracker');
+const auspost = require('../lib/auspost-labels');
 const alerts = require('../lib/restock-alerts');
 
 const newsletterUnavailable = 'Newsletter subscribers are unavailable. Please retry.';
@@ -98,10 +99,14 @@ module.exports = async function(req,res) {
       const [paymentCount] = payment ? await store.query(`SELECT count(*)::int AS total FROM pl_orders WHERE (${paymentTypeSql})=$1`,[payment]) : [{total:null}];
       const [counts] = await store.query(`SELECT count(*)::int AS total, count(*) FILTER (WHERE status='pending')::int AS pending, count(*) FILTER (WHERE status='paid')::int AS paid, count(*) FILTER (WHERE emails->>'customer' IN ('failed','pending') OR emails->>'owner' IN ('failed','pending') OR emails->>'tracking'='failed')::int AS email_issues FROM pl_orders`);
       const events = await store.query('SELECT * FROM pl_events ORDER BY id DESC LIMIT 50');
-      return res.status(200).json({orders,inventory,counts,events,stockAlerts,nextCursor,filteredTotal:paymentCount.total ?? counts.total,checkedAt:new Date().toISOString(),limit});
+      return res.status(200).json({orders,inventory,counts,events,stockAlerts,nextCursor,filteredTotal:paymentCount.total ?? counts.total,auspostConfigured:auspost.configured(),checkedAt:new Date().toISOString(),limit});
     }
     if (req.method!=='POST') return res.status(405).json({error:'Method not allowed'});
     const b=req.body || {};
+    if (b.action==='auspost') {
+      try { return res.status(200).json(await auspost.handle(b)); }
+      catch (error) { return res.status(409).json({error:error.publicMessage || 'Australia Post could not be reached. Please check the shipment before retrying.'}); }
+    }
     if (b.action==='status') {
       if (typeof b.id!=='string' || !['paid','shipped','cancelled'].includes(b.status) || (b.tracking && (typeof b.tracking!=='string' || b.tracking.length>150))) return res.status(400).json({error:'Invalid order update'});
       const order=await store.change(b.id,b.status,b.tracking || null,b.carrier || null);

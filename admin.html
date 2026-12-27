@@ -18,6 +18,7 @@
 <footer id="footnote">New orders refresh every 30 seconds while this page is open. Email “accepted” means the email provider accepted the message, not that it reached an inbox. Bank transfers are confirmed manually. Commas payments are confirmed automatically after verification.</footer>
 </div></main>
 <dialog id="detail"><h2 id="detailTitle"></h2><p id="detailStatus" class="muted"></p><dl id="detailInfo"></dl><div id="detailItems"></div><p id="detailEmail" class="muted"></p><div id="orderControls"></div><div class="actions"><button onclick="document.getElementById('detail').close()">Close</button></div></dialog>
+<dialog id="labelDialog"><form id="labelForm"><h2>Australia Post label</h2><p id="labelOrder" class="muted"></p><p class="muted" id="labelNotice">Creating a shipment may incur postage charges. Confirm the parcel measurements and service before continuing.</p><div id="labelFields"><label for="labelService">Service</label><select id="labelService"><option value="standard">Parcel Post · Standard</option><option value="express">Express Post</option></select><label for="labelLength">Length (cm)</label><input id="labelLength" type="number" min="0.01" max="200" step="any" required><label for="labelWidth">Width (cm)</label><input id="labelWidth" type="number" min="0.01" max="200" step="any" required><label for="labelHeight">Height (cm)</label><input id="labelHeight" type="number" min="0.01" max="200" step="any" required><label for="labelWeight">Packed weight (kg)</label><input id="labelWeight" type="number" min="0.01" max="22" step="any" required></div><p id="labelResult" role="status" class="muted"></p><div class="actions"><button type="button" onclick="document.getElementById('labelDialog').close()">Close</button><button type="button" id="checkLabel" hidden>Check label</button><button type="submit" class="primary" id="createLabel">Confirm &amp; create label</button></div></form></dialog>
 <dialog id="stockDialog"><form id="stockForm"><h2 id="stockTitle"></h2><p id="stockReserved" class="muted"></p><label for="stockCount">Physical units on hand (includes reserved units)</label><input id="stockCount" type="number" min="0" step="1" required><label for="stockLow">Low stock alert threshold</label><input id="stockLow" type="number" min="0" step="1" required><label for="stockRestocking">Availability</label><select id="stockRestocking"><option value="false">Available for sale</option><option value="true">Restocking — pause new orders</option></select><label for="stockReason">Reason for adjustment</label><input id="stockReason" minlength="3" maxlength="500" placeholder="e.g. Delivery received or physical count" required><p id="stockError" role="alert" class="danger"></p><div class="actions"><button type="button" onclick="document.getElementById('stockDialog').close()">Cancel</button><button type="submit" class="primary">Save stock</button></div></form></dialog>
 <script>
 'use strict';
@@ -61,6 +62,15 @@ function showOrder(o){
  for(const i of d.items){$('detailItems').append(text('div',i.qty+' × '+i.name+' '+(i.size||'')+' · '+money(i.price*i.qty)));if(i.selections)$('detailItems').append(text('div',i.selections.map(s=>s.qty+' × '+s.name+' '+s.size).join(', '),'muted'))}
  $('detailEmail').textContent='Customer email: '+o.emails.customer+' · Store alert: '+o.emails.owner+(o.emails.tracking?' · Tracking email: '+o.emails.tracking:'')+(o.emails.trackingSentAt?' · Last sent '+date(o.emails.trackingSentAt):'');
  const controls=$('orderControls');controls.replaceChildren();
+ if(o.status==='paid'||d.auspostLabel){
+   const label=d.auspostLabel;
+   const b=action(label?'Check / print Australia Post label':'Create Australia Post label',()=>openLabel(o),'primary');
+   b.disabled=!data.auspostConfigured || (!label && (d.country!=='AU'||!!o.tracking));
+   controls.append(b);
+   if(!data.auspostConfigured)controls.append(text('p','Australia Post API setup is required before labels can be created.','muted'));
+   else if(!label&&d.country!=='AU')controls.append(text('p','Domestic labels are available for Australian orders only.','muted'));
+   else if(!label&&o.tracking)controls.append(text('p','This order already has tracking. Check the existing shipment.','muted'));
+ }
  if(o.status==='pending'&&o.payment_type==='bank')controls.append(action('Mark bank transfer received',()=>updateOrder(o,'paid'),'primary'));
  if(o.status==='pending'&&o.payment_type==='commas')controls.append(text('p','Awaiting automatic Commas payment confirmation.','muted'));
  if(o.status==='pending'&&o.payment_type==='unknown')controls.append(text('p','Payment method is unknown. Check the original payment record before updating.','muted'),action('Mark payment received',()=>updateOrder(o,'paid'),'primary'));
@@ -98,6 +108,44 @@ async function sendTracking(o,tracking,carrier,fields,message,button,attempt){
  }catch(e){message.textContent=e.message;}finally{fields.disabled=false;}
 }
 async function updateOrder(o,status,tracking,carrier){if(status==='paid'&&!confirm('Confirm the full payment for '+o.id+' has cleared?'))return;if(status==='cancelled'&&!confirm('Cancel '+o.id+' and release its reserved stock? Any refund must be handled separately.'))return;try{await api({action:'status',id:o.id,status,tracking,carrier});$('detail').close();await refresh()}catch(e){alert(e.message)}}
+let labelOrder=null;
+function openLabel(o){
+ labelOrder=o;
+ const existing=o.details.auspostLabel;
+ $('labelOrder').textContent=o.id+' · '+o.details.firstName+' '+o.details.lastName+' · '+o.details.address1+', '+o.details.suburb+' '+o.details.state+' '+o.details.postcode;
+ $('labelFields').hidden=!!existing;
+ for(const input of $('labelFields').querySelectorAll('input,select'))input.disabled=!!existing;
+ $('createLabel').hidden=!!existing;$('checkLabel').hidden=!existing?.requestId;
+ $('labelNotice').hidden=!!existing;$('labelResult').replaceChildren();
+ if(existing)$('labelResult').textContent=existing.requestId?'Check the label status to open the printable PDF.':'Shipment creation needs review in Australia Post. Do not create a duplicate.';
+ else {
+   $('labelForm').reset();
+   const method=String(o.details.shippingMethod||'').toLowerCase();
+   $('labelService').value=method.includes('express')?'express':'standard';
+ }
+ $('labelDialog').showModal();
+}
+function showLabelResult(result){
+ const target=$('labelResult');target.replaceChildren();
+ target.append(document.createTextNode('Label status: '+result.status+(result.tracking?' · '+result.tracking:'')));
+ if(result.url){const link=document.createElement('a');link.href=result.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open printable PDF';link.style.display='block';target.append(link);}
+}
+$('labelForm').onsubmit=async e=>{
+ e.preventDefault();if(!labelOrder||!confirm('Create an Australia Post shipment and label? Postage charges may apply.'))return;
+ const button=$('createLabel');button.disabled=true;$('labelResult').textContent='Creating shipment and label…';
+ try{
+   const result=await api({action:'auspost',operation:'create',id:labelOrder.id,service:$('labelService').value,
+     parcel:{length:$('labelLength').value,width:$('labelWidth').value,height:$('labelHeight').value,weight:$('labelWeight').value}});
+   showLabelResult(result);$('labelFields').hidden=true;button.hidden=true;$('checkLabel').hidden=false;
+   await refresh();
+ }catch(error){$('labelResult').textContent=error.message;await refresh();}
+ finally{button.disabled=false;}
+};
+$('checkLabel').onclick=async()=>{
+ if(!labelOrder)return;const button=$('checkLabel');button.disabled=true;
+ try{showLabelResult(await api({action:'auspost',operation:'status',id:labelOrder.id}));}
+ catch(error){$('labelResult').textContent=error.message;}finally{button.disabled=false;}
+};
 function editStock(s){stockEdit=s;$('stockTitle').textContent=s.name;$('stockReserved').textContent=s.reserved+' units reserved for orders. Your physical count cannot be lower than this.';$('stockCount').value=s.on_hand;$('stockCount').min=s.reserved;$('stockLow').value=s.low_stock;$('stockRestocking').value=String(s.restocking);$('stockReason').value='';$('stockError').textContent='';$('stockDialog').showModal()}
 $('stockForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;try{await api({action:'stock',sku:stockEdit.sku,version:stockEdit.version,on_hand:Number($('stockCount').value),low_stock:Number($('stockLow').value),restocking:$('stockRestocking').value==='true',reason:$('stockReason').value});$('stockDialog').close();await refresh()}catch(e){$('stockError').textContent=e.message}finally{b.disabled=false}};
 function csv(v){let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}

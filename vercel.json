@@ -8,6 +8,9 @@
     },
     "api/public.js": {
       "maxDuration": 60
+    },
+    "api/tracker.js": {
+      "maxDuration": 90
     }
   },
   "redirects": [
@@ -217,7 +220,7 @@
       "destination": "/seo-pages/page-35.html"
     }
   ],
-  "buildCommand": "node --test tests/checkout-currency.test.js && node scripts/build-seo.mjs",
+  "buildCommand": "node --test tests/checkout-currency.test.js tests/auspost-labels.test.js && node scripts/build-seo.mjs",
   "outputDirectory": "public",
   "headers": [
     {
