@@ -37,7 +37,7 @@ const MIX_BUNDLE_ID = 'PL-MIX-10';
 const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-020']);
 function isMixEligible(id) { return Object.hasOwn(PRODUCT_MAP, id) && !MIX_EXCLUDED.has(id); }
 const CURRENCY = 'AUD';
-const VERSION = 'aud-holiday-2026-v2';
+const VERSION = 'aud-holiday-2026-v3';
 const GIFT_MINIMUM = 50;
 const GIFT_IDS = Object.freeze({3:'PL-020',10:'PL-014'});
 const FREE_SHIP_THRESHOLD = 200;
@@ -105,10 +105,12 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
   const requested = String(shippingId || 'standard').toLowerCase();
   const selected = options.find(option => option.id === requested || option.label.toLowerCase() === requested || requested === (option.id.endsWith('-exp') ? 'express' : 'standard'));
   if (!selected) throw new Error('INVALID_SHIPPING');
-  const shipping = subtotal >= FREE_SHIP_THRESHOLD ? Math.max(0, selected.price - options[0].price) : selected.price;
+  const shippingEligibleSpend = Math.round((subtotal - bogoDiscount - promoDiscount) * 100) / 100;
+  const shippingEligible = shippingEligibleSpend > FREE_SHIP_THRESHOLD;
+  const shipping = shippingEligible ? Math.max(0, selected.price - options[0].price) : selected.price;
   const shippingProtectionPrice = shippingProtection === true ? SHIPPING_PROTECTION_PRICE : 0;
   const total = Math.round((subtotal - bogoDiscount - promoDiscount + shipping + shippingProtectionPrice) * 100) / 100;
-  return { currency:CURRENCY, version:VERSION, amountCents:Math.round(total * 100), items, subtotal, bogoDiscount, multibuyDiscount:bogoDiscount, mbDiscount:bogoDiscount, promoDiscount, appliedPromoCode, promotionExclusive, gift, giftEligible:subtotal - bogoDiscount >= GIFT_MINIMUM, discount:Math.round((bogoDiscount + promoDiscount) * 100) / 100, shipping, shippingMethodId:selected.id, shippingMethod:selected.label, shippingProtection:shippingProtection === true, shippingProtectionPrice, total };
+  return { currency:CURRENCY, version:VERSION, amountCents:Math.round(total * 100), items, subtotal, bogoDiscount, multibuyDiscount:bogoDiscount, mbDiscount:bogoDiscount, promoDiscount, appliedPromoCode, promotionExclusive, gift, giftEligible:subtotal - bogoDiscount >= GIFT_MINIMUM, discount:Math.round((bogoDiscount + promoDiscount) * 100) / 100, shipping, shippingEligibleSpend, shippingEligible, shippingMethodId:selected.id, shippingMethod:selected.label, shippingProtection:shippingProtection === true, shippingProtectionPrice, total };
 }
 
 return Object.freeze({ CURRENCY, VERSION, FREE_SHIP_THRESHOLD, SHIPPING_PROTECTION_PRICE, PRODUCTS, PRODUCT_MAP, PROMO_CODES, GIFT_MINIMUM, GIFT_IDS, isMixEligible, shippingOptions, calculate });

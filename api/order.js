@@ -306,7 +306,7 @@ module.exports = async function handler(req, res) {
     : null;
   const mbD    = Number(mbDiscount)    || 0;
   const promoD = Number(promoDiscount) || 0;
-  const gotFreeShipping = Number(shipping) === 0 && Number(subtotal) >= 200;
+  const gotFreeShipping = Number(shipping) === 0 && calculated.shippingEligible;
   const subItems = (items || []).filter(i => i.subscription);
 
   const orderRecord = {
@@ -335,8 +335,8 @@ module.exports = async function handler(req, res) {
       ? `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede9fe;font-size:13px"><span style="color:#555">Bundle</span><span style="font-weight:700;color:#7c3aed">${bundleTier} · −A$${mbD.toFixed(2)}</span></div>`
       : null,
     gotFreeShipping
-      ? `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede9fe;font-size:13px"><span style="color:#555">Free Standard Shipping</span><span style="font-weight:700;color:#16a34a">Applied — order of $200+</span></div>`
-      : `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede9fe;font-size:13px"><span style="color:#555">Free Standard Shipping</span><span style="color:#aaa">${Number(subtotal) >= 200 ? 'Eligible; express upgrade selected' : `Not yet (A$${Number(subtotal).toFixed(2)} order)`}</span></div>`,
+      ? `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede9fe;font-size:13px"><span style="color:#555">Free Standard Shipping</span><span style="font-weight:700;color:#16a34a">Applied — product spend over A$200 after discounts</span></div>`
+      : `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede9fe;font-size:13px"><span style="color:#555">Free Standard Shipping</span><span style="color:#aaa">${calculated.shippingEligible ? 'Eligible; express upgrade selected' : `Not yet (A$${Number(subtotal).toFixed(2)} order)`}</span></div>`,
     promoCode && promoD > 0
       ? `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede9fe;font-size:13px"><span style="color:#555">Promo Code</span><span style="font-weight:700;color:#dc2626">${promoCode} · −A$${promoD.toFixed(2)}</span></div>`
       : promoCode

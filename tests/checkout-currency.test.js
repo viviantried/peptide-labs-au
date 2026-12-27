@@ -29,7 +29,7 @@ test('Retatrutide 20mg and BAC Water 3ml use their exact AUD prices and existing
   const water=pricing.calculate([{id:'PL-020',qty:1,price:19}],'AU','au-std');
   assert.equal(water.items[0].size,'3ml');assert.equal(water.subtotal,10);assert.equal(water.amountCents,2000);
   assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-exp').amountCents,22500);
-  assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std','VIVIAN').amountCents,19800);
+  assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std','VIVIAN').amountCents,20800);
   assert.equal(pricing.calculate([{id:'PL-019',qty:1},{id:'PL-020',qty:1}],'AU','au-std').amountCents,23000);
   for(const id of ['PL-014','PL-015','PL-016','PL-017','PL-020'])assert.throws(()=>pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id,qty:10}]}],'AU','au-std'));
 });
@@ -49,7 +49,7 @@ test('new sizes are selectable variants and cannot borrow stock from existing si
 });
 test('shipping, protection, accessories, discounts and bundles use AUD cents',()=>{
   assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'AU','au-std','',true).amountCents,10000);
-  assert.equal(pricing.calculate([{id:'PL-001',qty:2}],'AU','au-exp').amountCents,14000);
+  assert.equal(pricing.calculate([{id:'PL-001',qty:2}],'AU','au-exp').amountCents,15000);
   assert.equal(pricing.calculate([{id:'PL-016',qty:2}],'AU','au-std').amountCents,3000);
   assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'NZ','nz-std','VIVIAN').amountCents,9150);
   assert.equal(pricing.calculate([{id:'PL-MIX-10',qty:1,selections:[{id:'PL-002',qty:10}]}],'AU','au-std').amountCents,63750);
@@ -114,4 +114,14 @@ test('10-vial sets accept every peptide strength at its canonical AUD price',()=
 test('Australian standard and express shipping show distinct delivery estimates',()=>{
   assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'AU','au-std').shippingMethod,'Standard · 3–7 business days');
   assert.equal(pricing.calculate([{id:'PL-002',qty:1}],'AU','au-exp').shippingMethod,'Express · 1–3 business days');
+});
+
+test('free shipping uses discounted product spend and requires more than A$200',()=>{
+  const bogo=pricing.calculate([{id:'PL-001',qty:2}],'AU','au-std');
+  assert.equal(bogo.subtotal,270);assert.equal(bogo.shippingEligibleSpend,135);
+  assert.equal(bogo.shipping,10);assert.equal(bogo.amountCents,14500);
+  assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std','VIVIAN').shipping,10);
+  assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std').shipping,0);
+  const boundary=pricing.calculate([{id:'PL-022',qty:1},{id:'PL-020',qty:3}],'AU','au-std');
+  assert.equal(boundary.shippingEligibleSpend,200);assert.equal(boundary.shipping,10);
 });
