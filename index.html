@@ -205,6 +205,7 @@
 .sale-ticker__group{display:flex;flex:none;align-items:center;gap:12px;padding:10px 32px 10px 12px;white-space:nowrap;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.045em;text-transform:uppercase}
 .sale-ticker__dot{width:9px;height:9px;border-radius:50%;background:#ff4057;box-shadow:0 0 0 6px rgba(255,64,87,.16);flex:none}
 .sale-ticker:hover .sale-ticker__motion{animation-play-state:paused}
+.free-shipping-banner{margin:0;padding:7px 12px;background:#eaf6ff;color:#14253b;text-align:center;font-size:clamp(12px,2vw,14px);font-weight:700;line-height:1.4}
 @keyframes peptidelab-sale-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.sale-ticker__group{padding-block:8px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.sale-ticker__motion{animation:none;width:auto}.sale-ticker__group{white-space:normal;padding:8px 14px}.sale-ticker__group+.sale-ticker__group{display:none}}
@@ -617,6 +618,8 @@
     <div class="sale-ticker__group"><i class="sale-ticker__dot"></i><b>End of year sale · Buy 1, get 1 free · No new batches until 2027. If products run out, they are out for the rest of the sale. Do not wait.</b></div>
   </div>
 </div>
+
+<p class="free-shipping-banner">Free standard shipping on orders A$200+</p>
 
 <!-- NAVIGATION -->
 <nav class="nav" aria-label="Primary navigation">
