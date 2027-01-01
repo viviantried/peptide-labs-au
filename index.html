@@ -232,7 +232,7 @@
 <link rel="stylesheet" href="/holiday-gift.css?v=1">
 <style>.sale-ticker[hidden],#page-home > .holiday-sale-desktop[hidden],.new-year-countdown[hidden]{display:none!important}</style>
 <style>
-.retru-preview-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; border-radius: 10px; }
+.retru-preview-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; overflow: hidden; border-radius: 10px; }
 .retru-preview-trigger:focus-visible { outline: 3px solid #2463eb; outline-offset: 3px; }
 .retru-preview-trigger .retru-preview-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
 .retru-preview-trigger.is-showing .retru-preview-image { opacity: 1; }
@@ -3726,25 +3726,23 @@ function viewProduct(id, updateHistory = true) {
   if (updateHistory) history.pushState({ page:'product', productId:id }, '', `/products/${PRODUCT_SLUGS[id]}`);
 }
 function enableReTruImagePreview(photo) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'retru-preview-trigger';
-  button.setAttribute('aria-label', 'Show Re-Tru Complex label preview');
-  photo.replaceWith(button);
-  button.append(photo);
+  const frame = document.createElement('div');
+  frame.className = 'retru-preview-trigger';
+  photo.replaceWith(frame);
+  frame.append(photo);
   const preview = document.createElement('img');
   preview.className = 'retru-preview-image';
-  preview.src = '/images/re-tru-complex-preview.svg';
   preview.alt = '';
-  preview.setAttribute('aria-hidden', 'true');
-  button.append(preview);
-  let timer;
-  button.addEventListener('click', () => {
-    clearTimeout(timer);
-    button.classList.add('is-showing');
-    timer = setTimeout(() => button.classList.remove('is-showing'), 1000);
-  });
+  ariaHiddenPreview(preview);
+  preview.addEventListener('load', () => {
+    if (!frame.isConnected) return;
+    frame.classList.add('is-showing');
+    setTimeout(() => frame.classList.remove('is-showing'), 1800);
+  }, { once: true });
+  preview.src = '/images/re-tru-complex-overlay.png?v=2';
+  frame.append(preview);
 }
+function ariaHiddenPreview(image) { image.setAttribute('aria-hidden', 'true'); }
 function renderPdpPackSizes() {
   const sizes = document.getElementById('pdpPackSizes');
   sizes.hidden = false;
