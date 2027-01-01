@@ -26,6 +26,7 @@ const telegramDiscount = require('../lib/telegram-discount');
 const holidayGift = require('../lib/holiday-gift');
 const PRODUCT_CATALOG = pricing.PRODUCT_MAP;
 const PROMO_CODES = {
+  WELCOME: { type:'percent', value:10 },
   FIRST: { type:'percent', value:10 },
   VIVIAN: { type:'percent', value:10 },
   TIKTOK: { type:'percent', value:10 },
