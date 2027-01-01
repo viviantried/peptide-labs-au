@@ -232,11 +232,12 @@
 <link rel="stylesheet" href="/holiday-gift.css?v=1">
 <style>.sale-ticker[hidden],#page-home > .holiday-sale-desktop[hidden],.new-year-countdown[hidden]{display:none!important}</style>
 <style>
-.retru-preview-trigger { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; overflow: hidden; border-radius: 10px; }
-.retru-preview-trigger:focus-visible { outline: 3px solid #2463eb; outline-offset: 3px; }
-.retru-preview-trigger .retru-preview-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
-.retru-preview-trigger.is-showing .retru-preview-image { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .retru-preview-trigger .retru-preview-image { transition: none; } }
+.retru-preview-trigger { position: relative; display: block; width: 100%; }
+.retru-preview-card { position: absolute; top: 50%; left: 50%; width: 72%; max-width: 320px; transform: translate(-50%, -50%); border: 3px solid white; border-radius: 12px; background: white; box-shadow: 0 8px 28px rgba(0,0,0,.28); z-index: 2; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+.retru-preview-card img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
+.retru-preview-trigger.is-showing .retru-preview-card { opacity: 1; pointer-events: auto; }
+.retru-preview-close { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: white; color: #222; box-shadow: 0 1px 6px #0003; font-size: 20px; line-height: 1; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .retru-preview-card { transition: none; } }
 </style>
 </head>
 <body>
@@ -3730,19 +3731,33 @@ function enableReTruImagePreview(photo) {
   frame.className = 'retru-preview-trigger';
   photo.replaceWith(frame);
   frame.append(photo);
+  const card = document.createElement('div');
+  card.className = 'retru-preview-card';
+  card.inert = true;
   const preview = document.createElement('img');
-  preview.className = 'retru-preview-image';
-  preview.alt = '';
-  ariaHiddenPreview(preview);
+  preview.alt = 'PeptideLab Re-Tru Complex 10 MG vial';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'retru-preview-close';
+  close.setAttribute('aria-label', 'Close image preview');
+  close.textContent = '×';
+  let timer;
+  const hide = () => {
+    frame.classList.remove('is-showing');
+    card.inert = true;
+    clearTimeout(timer);
+  };
+  close.addEventListener('click', hide);
   preview.addEventListener('load', () => {
     if (!frame.isConnected) return;
+    card.inert = false;
     frame.classList.add('is-showing');
-    setTimeout(() => frame.classList.remove('is-showing'), 1800);
+    timer = setTimeout(hide, 3500);
   }, { once: true });
+  card.append(preview, close);
+  frame.append(card);
   preview.src = '/images/re-tru-complex-overlay.png?v=2';
-  frame.append(preview);
 }
-function ariaHiddenPreview(image) { image.setAttribute('aria-hidden', 'true'); }
 function renderPdpPackSizes() {
   const sizes = document.getElementById('pdpPackSizes');
   sizes.hidden = false;
