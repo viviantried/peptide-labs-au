@@ -90,7 +90,7 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
   const bogoDiscount = 0;
   const code = String(promoCode || '').trim().toUpperCase();
   const giftRequested = giftSize !== null && giftSize !== undefined && giftSize !== '';
-  if (giftRequested) throw new Error('INVALID_GIFT');
+  if (giftRequested && !Object.hasOwn(GIFT_IDS, String(giftSize))) throw new Error('INVALID_GIFT');
   if (giftRequested && subtotal - bogoDiscount < GIFT_MINIMUM) throw new Error('GIFT_MINIMUM');
   const promotionExclusive = bogoDiscount > 0 || hasBundle || giftRequested;
   const telegramPromo = verifiedTelegram === true && /^TG-[A-Z0-9]{1,8}-[A-F0-9]{12}-[A-F0-9]{24}$/.test(code);
@@ -109,7 +109,7 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
   const shipping = shippingEligible ? Math.max(0, selected.price - options[0].price) : selected.price;
   const shippingProtectionPrice = shippingProtection === true ? SHIPPING_PROTECTION_PRICE : 0;
   const total = Math.round((subtotal - bogoDiscount - promoDiscount + shipping + shippingProtectionPrice) * 100) / 100;
-  return { currency:CURRENCY, version:VERSION, amountCents:Math.round(total * 100), items, subtotal, bogoDiscount, multibuyDiscount:bogoDiscount, mbDiscount:bogoDiscount, promoDiscount, appliedPromoCode, promotionExclusive, gift, giftEligible:false, discount:Math.round((bogoDiscount + promoDiscount) * 100) / 100, shipping, shippingEligibleSpend, shippingEligible, shippingMethodId:selected.id, shippingMethod:selected.label, shippingProtection:shippingProtection === true, shippingProtectionPrice, total };
+  return { currency:CURRENCY, version:VERSION, amountCents:Math.round(total * 100), items, subtotal, bogoDiscount, multibuyDiscount:bogoDiscount, mbDiscount:bogoDiscount, promoDiscount, appliedPromoCode, promotionExclusive, gift, giftEligible:subtotal - bogoDiscount >= GIFT_MINIMUM, discount:Math.round((bogoDiscount + promoDiscount) * 100) / 100, shipping, shippingEligibleSpend, shippingEligible, shippingMethodId:selected.id, shippingMethod:selected.label, shippingProtection:shippingProtection === true, shippingProtectionPrice, total };
 }
 
 return Object.freeze({ CURRENCY, VERSION, FREE_SHIP_THRESHOLD, SHIPPING_PROTECTION_PRICE, PRODUCTS, PRODUCT_MAP, PROMO_CODES, GIFT_MINIMUM, GIFT_IDS, isMixEligible, shippingOptions, calculate });
