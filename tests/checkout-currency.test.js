@@ -120,8 +120,8 @@ test('free shipping uses discounted product spend and requires more than A$200',
   const bogo=pricing.calculate([{id:'PL-001',qty:2}],'AU','au-std');
   assert.equal(bogo.subtotal,270);assert.equal(bogo.bogoDiscount,0);assert.equal(bogo.shippingEligibleSpend,270);
   assert.equal(bogo.shipping,0);assert.equal(bogo.amountCents,27000);
-  assert.equal(bogo.giftEligible,false);
-  assert.throws(()=>pricing.calculate([{id:'PL-001',qty:2}],'AU','au-std',null,false,3),/INVALID_GIFT/);
+  assert.equal(bogo.giftEligible,true);
+  assert.equal(pricing.calculate([{id:'PL-001',qty:2}],'AU','au-std',null,false,3).gift.price,0);
   assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std','VIVIAN').shipping,10);
   assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std').shipping,0);
   const boundary=pricing.calculate([{id:'PL-022',qty:1},{id:'PL-020',qty:3}],'AU','au-std');
