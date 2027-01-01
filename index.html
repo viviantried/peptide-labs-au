@@ -3645,7 +3645,7 @@ let currentProduct = null;
 let pdpBundleQuantity = 1;
 let pdpAddWater = false;
 const PRODUCT_SLUGS = {
-  'PL-001':'retatrutide', 'PL-018':'retatrutide', 'PL-019':'retatrutide-20mg', 'PL-002':'bpc-157', 'PL-003':'tb-500',
+  'PL-001':'re-tru-complex', 'PL-018':'re-tru-complex', 'PL-019':'re-tru-complex-20mg', 'PL-002':'bpc-157', 'PL-003':'tb-500',
   'PL-004':'tesamorelin', 'PL-005':'semax', 'PL-006':'selank',
   'PL-007':'deep-sleep-inducing-peptide', 'PL-008':'melanotan-2',
   'PL-009':'melanotan-1', 'PL-011':'nad-plus', 'PL-012':'ghk-cu',
@@ -3957,7 +3957,11 @@ function routeFromLocation() {
   const path = location.pathname.replace(/\/$/, '') || '/';
   const productMatch = path.match(/^\/products\/([^/]+)$/);
   if (productMatch) {
-    const entry = Object.entries(PRODUCT_SLUGS).find(([, slug]) => slug === productMatch[1].toLowerCase());
+    let requestedSlug;
+    try { requestedSlug = decodeURIComponent(productMatch[1]).toLowerCase(); } catch { requestedSlug = ''; }
+    const legacySlugs = { 'retatrutide':'re-tru-complex', 'retatrutide-20mg':'re-tru-complex-20mg' };
+    const canonicalSlug = legacySlugs[requestedSlug] || requestedSlug;
+    const entry = Object.entries(PRODUCT_SLUGS).find(([, slug]) => slug === canonicalSlug);
     if (entry) return viewProduct(entry[0], false);
   }
   const page = Object.entries(PAGE_PATHS).find(([, pagePath]) => pagePath === path)?.[0]
