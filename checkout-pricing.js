@@ -37,7 +37,7 @@ const MIX_BUNDLE_ID = 'PL-MIX-10';
 const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-020']);
 function isMixEligible(id) { return Object.hasOwn(PRODUCT_MAP, id) && !MIX_EXCLUDED.has(id); }
 const CURRENCY = 'AUD';
-const VERSION = 'aud-holiday-2026-v3';
+const VERSION = 'aud-2027-v1';
 const GIFT_MINIMUM = 50;
 const GIFT_IDS = Object.freeze({3:'PL-020',10:'PL-014'});
 const FREE_SHIP_THRESHOLD = 200;
@@ -87,11 +87,10 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
   // The holiday offer applies to pairs of the same regular catalogue SKU.
   // A discounted 10-vial set cannot be combined with the offer.
   const hasBundle = items.some(item => item.bundle);
-  const bogoDiscount = hasBundle ? 0 : items.reduce((sum, item) =>
-    sum + (isMixEligible(item.id) ? Math.floor(item.qty / 2) * item.price : 0), 0);
+  const bogoDiscount = 0;
   const code = String(promoCode || '').trim().toUpperCase();
   const giftRequested = giftSize !== null && giftSize !== undefined && giftSize !== '';
-  if (giftRequested && !Object.hasOwn(GIFT_IDS, String(giftSize))) throw new Error('INVALID_GIFT');
+  if (giftRequested) throw new Error('INVALID_GIFT');
   if (giftRequested && subtotal - bogoDiscount < GIFT_MINIMUM) throw new Error('GIFT_MINIMUM');
   const promotionExclusive = bogoDiscount > 0 || hasBundle || giftRequested;
   const telegramPromo = verifiedTelegram === true && /^TG-[A-Z0-9]{1,8}-[A-F0-9]{12}-[A-F0-9]{24}$/.test(code);
@@ -110,7 +109,7 @@ function calculate(rawItems, country, shippingId, promoCode, shippingProtection 
   const shipping = shippingEligible ? Math.max(0, selected.price - options[0].price) : selected.price;
   const shippingProtectionPrice = shippingProtection === true ? SHIPPING_PROTECTION_PRICE : 0;
   const total = Math.round((subtotal - bogoDiscount - promoDiscount + shipping + shippingProtectionPrice) * 100) / 100;
-  return { currency:CURRENCY, version:VERSION, amountCents:Math.round(total * 100), items, subtotal, bogoDiscount, multibuyDiscount:bogoDiscount, mbDiscount:bogoDiscount, promoDiscount, appliedPromoCode, promotionExclusive, gift, giftEligible:subtotal - bogoDiscount >= GIFT_MINIMUM, discount:Math.round((bogoDiscount + promoDiscount) * 100) / 100, shipping, shippingEligibleSpend, shippingEligible, shippingMethodId:selected.id, shippingMethod:selected.label, shippingProtection:shippingProtection === true, shippingProtectionPrice, total };
+  return { currency:CURRENCY, version:VERSION, amountCents:Math.round(total * 100), items, subtotal, bogoDiscount, multibuyDiscount:bogoDiscount, mbDiscount:bogoDiscount, promoDiscount, appliedPromoCode, promotionExclusive, gift, giftEligible:false, discount:Math.round((bogoDiscount + promoDiscount) * 100) / 100, shipping, shippingEligibleSpend, shippingEligible, shippingMethodId:selected.id, shippingMethod:selected.label, shippingProtection:shippingProtection === true, shippingProtectionPrice, total };
 }
 
 return Object.freeze({ CURRENCY, VERSION, FREE_SHIP_THRESHOLD, SHIPPING_PROTECTION_PRICE, PRODUCTS, PRODUCT_MAP, PROMO_CODES, GIFT_MINIMUM, GIFT_IDS, isMixEligible, shippingOptions, calculate });
