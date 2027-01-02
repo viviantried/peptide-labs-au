@@ -1280,7 +1280,7 @@
           </fieldset>
 
           <div class="pdp-price-summary" aria-live="polite">
-            <div><span class="product-page-price" id="pdpPrice">$0.00</span><del id="pdpOriginalPrice" hidden></del></div>
+            <div class="pdp-price-block"><div class="pdp-price-line"><span class="product-page-price" id="pdpPrice">$0.00</span><del id="pdpOriginalPrice" hidden></del></div><small class="daily-price" id="pdpDailyPrice" title="Listed total divided by 30 days"></small></div>
             <div class="product-page-price-note" id="pdpPriceNote">Per vial · Research use only</div>
           </div>
 
@@ -1723,7 +1723,7 @@
       </div>
       <aside class="mix-bundle-checkout" aria-label="Set summary">
         <div class="mix-bundle-summary-title"><span>Set summary</span><strong>25% off</strong></div>
-        <div class="mix-bundle-summary"><div><span>Individual total</span><s id="mixBundleRegular">A$0.00</s></div><div><span>You save</span><strong id="mixBundleSavings">A$0.00</strong></div><div class="mix-bundle-total"><span>Set price</span><strong id="mixBundlePrice">A$0.00</strong></div></div>
+        <div class="mix-bundle-summary"><div><span>Individual total</span><s id="mixBundleRegular">A$0.00</s></div><div><span>You save</span><strong id="mixBundleSavings">A$0.00</strong></div><div class="mix-bundle-total"><span>Set price</span><strong id="mixBundlePrice">A$0.00</strong></div><small class="daily-price" id="mixBundleDailyPrice" title="Set price divided by 30 days"></small></div>
         <button type="button" class="btn btn--teal mix-bundle-add" id="mixBundleAdd" onclick="addMixBundleToCart()" disabled>Select 10 vials</button>
         <p class="mix-bundle-note">Research use only. This offer replaces the holiday offer.</p>
       </aside>
@@ -2806,6 +2806,9 @@ let currencyRatesPromise = null;
 function fmtPrice(aud) {
   return SYMS[currentCurrency] + (aud * RATES[currentCurrency]).toFixed(2);
 }
+function fmtDailyPrice(aud) {
+  return `${fmtPrice(aud / 30)} a day`;
+}
 function currencyPriceNote() {
   return currentCurrency === 'AUD' ? 'AUD' : currentCurrency + ' estimate · payment in AUD';
 }
@@ -3115,6 +3118,7 @@ function renderMixBundleBuilder() {
   document.getElementById('mixBundleRegular').textContent = fmtPrice(regular);
   document.getElementById('mixBundleSavings').textContent = `−${fmtPrice(regular - price)}`;
   document.getElementById('mixBundlePrice').textContent = fmtPrice(price);
+  document.getElementById('mixBundleDailyPrice').textContent = fmtDailyPrice(price);
   const add = document.getElementById('mixBundleAdd');
   add.disabled = selected !== 10;
   add.textContent = selected === 10
@@ -3522,6 +3526,7 @@ function makeCard(p, mini) {
       <a class="product-card__name product-card__open" href="/products/${PRODUCT_SLUGS[p.id]}" onclick="event.stopPropagation();if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return true;viewProduct('${p.id}');return false;">${p.name}${p.kind === 'syringes' ? '' : ` <span class="product-card__size">${hasOptions ? optionSizes : p.size}</span>`}</a>
       <div class="product-card__sub">${cardSummary}</div>
       <div class="product-card__price">${hasOptions ? `From ${fmtPrice(lowestPrice)}` : fmtPrice(p.price)}</div>
+      <small class="daily-price" title="Listed price divided by 30 days">${hasOptions ? 'From ' : ''}${fmtDailyPrice(hasOptions ? lowestPrice : p.price)}</small>
       ${p.kind === 'syringes' ? '<div class="bundle-card-note bundle-card-note--packs">10-pack A$10 · 30-pack A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : mini || p.variantListing ? '' : '<div class="bundle-card-note">Bundle &amp; save up to 25%</div>'}
       ${low ? `<div class="product-card__low-stock">Only ${stock} left</div>` : ''}
       <div class="product-card__actions">
@@ -3828,6 +3833,8 @@ function updatePdpPurchaseSummary() {
   const originalPrice = document.getElementById('pdpOriginalPrice');
   const note = document.getElementById('pdpPriceNote');
   if (price) price.textContent = fmtPrice(total);
+  const dailyPrice = document.getElementById('pdpDailyPrice');
+  if (dailyPrice) dailyPrice.textContent = fmtDailyPrice(total);
   if (originalPrice) {
     originalPrice.hidden = rate === 0;
     originalPrice.textContent = rate ? fmtPrice(original + (water?.price || 0)) : '';
