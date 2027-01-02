@@ -3529,7 +3529,6 @@ function makeCard(p, mini) {
       <div class="product-card__price">${hasOptions ? `From ${fmtPrice(lowestPrice)}` : fmtPrice(p.price)}</div>
       <small class="daily-price" title="Listed price divided by 30 days">${hasOptions ? 'From ' : ''}${fmtDailyPrice(hasOptions ? lowestPrice : p.price)}</small>
       ${p.kind === 'syringes' ? '<div class="bundle-card-note bundle-card-note--packs">10-pack A$10 · 30-pack A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : ''}
-      <div class="bundle-card-note">Buy 2, get 3% off · Buy 3, get 5% off · Buy 5+, save 10%</div>
       ${low ? `<div class="product-card__low-stock">Only ${stock} left</div>` : ''}
       <div class="product-card__actions">
         <button class="product-card__action product-card__action--cart${oos ? ' product-card__action--notify' : ''}" onclick="event.stopPropagation();${oos ? `openRestockAlertById('${p.id}')` : hasOptions ? `viewProduct('${p.id}')` : `addToCart('${p.id}')`}">${oos ? 'Notify me' : p.kind === 'syringes' ? 'Choose pack' : 'Add to cart'}</button>
