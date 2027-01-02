@@ -3955,7 +3955,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .pdp-bundle-option--mix { width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
 .pdp-bundle-option--mix .pdp-bundle-option__body { border-color: #91D1B3; background: #EAF7F0; color: #075E42; }
 .pdp-price-summary { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 4px 0 14px; padding: 12px 0; border-bottom: 1px solid #DDE5EE; }
-.pdp-price-summary > div:first-child { display: flex; align-items: baseline; gap: 10px; }
+.pdp-price-summary .pdp-price-line { display: flex; align-items: baseline; gap: 10px; }
 .pdp-price-summary .product-page-price { margin: 0; font-size: clamp(30px, 3vw, 42px); line-height: 1; }
 .pdp-price-summary del { color: #7A899D; font-size: 15px; }
 .pdp-price-summary .product-page-price-note { max-width: 260px; margin: 0; color: #53627A !important; font-size: 12px; line-height: 1.35; text-align: right; }
@@ -6303,3 +6303,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .new-year-countdown__clock .new-year-countdown__unit { padding: 0; border: 0; border-radius: 0; background: transparent; }
 @media (max-width: 600px) { .new-year-countdown__clock .new-year-countdown__unit { padding: 0; } }
+
+/* Daily comparison spreads displayed price over 30 days. */
+.daily-price { display: block; color: #53627A; font-size: 12px; font-weight: 500; line-height: 1.35; }
+.pdp-price-block .daily-price { margin-top: 4px; }
+.product-card__body > .daily-price { margin-top: 2px; }
