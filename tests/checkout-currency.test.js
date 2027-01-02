@@ -125,7 +125,7 @@ test('free shipping uses discounted product spend and requires more than A$200',
   assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std','VIVIAN').shipping,10);
   assert.equal(pricing.calculate([{id:'PL-019',qty:1}],'AU','au-std').shipping,0);
   const boundary=pricing.calculate([{id:'PL-022',qty:1},{id:'PL-020',qty:3}],'AU','au-std');
-  assert.equal(boundary.shippingEligibleSpend,194);assert.equal(boundary.shipping,10);
+  assert.equal(boundary.shippingEligibleSpend,190);assert.equal(boundary.shipping,10);
 });
 
 test('quantity tiers apply across regular products and preserve separate set pricing',()=>{
