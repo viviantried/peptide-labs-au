@@ -37,7 +37,7 @@ const MIX_BUNDLE_ID = 'PL-MIX-10';
 const MIX_EXCLUDED = new Set(['PL-014','PL-015','PL-016','PL-017','PL-020']);
 function isMixEligible(id) { return Object.hasOwn(PRODUCT_MAP, id) && !MIX_EXCLUDED.has(id); }
 const CURRENCY = 'AUD';
-const VERSION = 'aud-2027-v2';
+const VERSION = 'aud-2027-v3';
 const GIFT_MINIMUM = 50;
 const GIFT_IDS = Object.freeze({3:'PL-020',10:'PL-014'});
 const FREE_SHIP_THRESHOLD = 200;
@@ -58,7 +58,7 @@ function shippingOptions(country) {
   ];
 }
 
-function getMultibuyRate(qty) { return qty >= 3 ? 0.05 : qty >= 2 ? 0.03 : 0; }
+function getMultibuyRate(qty) { return qty >= 5 ? 0.10 : qty >= 3 ? 0.05 : qty >= 2 ? 0.03 : 0; }
 function calculate(rawItems, country, shippingId, promoCode, shippingProtection = false, giftSize = null, verifiedTelegram = false) {
   if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > PRODUCTS.length + 1) throw new Error('INVALID_CART');
   const seen = new Set();
