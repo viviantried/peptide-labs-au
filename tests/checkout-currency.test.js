@@ -134,5 +134,8 @@ test('quantity tiers apply across regular products and preserve separate set pri
   assert.equal(quote([{id:'PL-002',qty:2}]).multibuyDiscount,5.1);
   assert.equal(quote([{id:'PL-002',qty:1},{id:'PL-003',qty:2}]).multibuyDiscount,11.15);
   assert.equal(quote([{id:'PL-016',qty:2}]).multibuyDiscount,0.6);
+  assert.equal(quote([{id:'PL-002',qty:2},{id:'PL-003',qty:3}]).multibuyDiscount,37.7);
+  assert.equal(pricing.getMultibuyRate(4),0.05);
+  assert.equal(pricing.getMultibuyRate(6),0.10);
   assert.equal(quote([{id:'PL-MIX-10',qty:1,selections:[{id:'PL-002',qty:10}]}]).multibuyDiscount,0);
 });
