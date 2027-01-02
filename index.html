@@ -797,7 +797,7 @@
       <div class="cart-totals">
         <div class="cart-row"><span>Subtotal (<span id="cartItemCount">0</span> items)</span><strong id="cartSubtotal">A$0.00</strong></div>
         <div class="cart-row cart-row--discount" id="discountRow" style="display:none">
-          <span>Buy 1 get 1 free <span class="multibuy-badge" id="discountBadge"></span></span>
+          <span>Quantity discount <span class="multibuy-badge" id="discountBadge"></span></span>
           <strong id="discountAmt">−A$0.00</strong>
         </div>
         <div class="cart-row cart-row--shipping" id="shippingRow"><span>Shipping</span><span>Calculated at checkout</span></div>
@@ -1749,7 +1749,7 @@
   <button type="button" id="pdpMobileAddBtn" onclick="pdpMobileAddToCart()">Add to Cart</button>
 </div>
 
-<script src="/checkout-pricing.js?v=shipping-2027-v3"></script>
+<script src="/checkout-pricing.js?v=quantity-2027-v2"></script>
 <script>
 function acceptResearchAgreement() {
   try { localStorage.setItem('plResearchAgreementV1', '1'); } catch {}
@@ -2371,7 +2371,7 @@ function coRenderSummary() {
   const quote = cart.length ? CheckoutPricing.calculate(cart,country,selectedShipping?.id,appliedPromo?.code,shippingProtection,holidayGiftSize,appliedPromo?.telegram === true) : {subtotal:0,multibuyDiscount:0,promoDiscount:0,shipping:0,shippingProtectionPrice:0,total:0};
   const fmtPrice = n => 'A$'+Number(n).toFixed(2);
   const subtotal = quote.subtotal;
-  const mbRate = quote.bogoDiscount || 0;
+  const mbRate = quote.multibuyDiscount || 0;
   const mbDiscount = quote.multibuyDiscount;
   const discount = quote.promoDiscount;
   const shippingReady = coHasDeliveryDetails();
@@ -2382,7 +2382,7 @@ function coRenderSummary() {
   // Multi-buy row
   const mbRow = document.getElementById('coMultibuyRow');
   if (mbRate > 0) {
-    document.getElementById('coMultibuyLabel').textContent = 'Holiday buy 1 get 1 free';
+    document.getElementById('coMultibuyLabel').textContent = 'Quantity discount';
     document.getElementById('coSumMultibuy').textContent   = `−${fmtPrice(mbDiscount)}`;
     mbRow.style.display = '';
   } else {
@@ -2435,7 +2435,7 @@ async function applyPromo() {
   const msgEl = document.getElementById('coPromoMsg');
   if (!code) return;
   if (cart.length && CheckoutPricing.calculate(cart,'AU','au-std',null,false,holidayGiftSize).promotionExclusive) {
-    msgEl.textContent = 'Discount codes cannot be combined with the holiday offer or a gift.';
+    msgEl.textContent = 'Discount codes cannot be combined with a pre-discounted set or a gift.';
     msgEl.style.display = ''; msgEl.style.color = '#B42318'; return;
   }
   let promo = Object.hasOwn(PROMO_CODES,code) ? PROMO_CODES[code] : null;
@@ -3308,7 +3308,7 @@ function renderCart() {
   const qty          = getCartCount();
   window.syncHolidayGift?.();
   const holidayQuote = cart.length ? CheckoutPricing.calculate(cart,'AU','au-std',appliedPromo?.code,false,holidayGiftSize,appliedPromo?.telegram === true) : null;
-  const discountAmt = holidayQuote?.bogoDiscount || 0;
+  const discountAmt = holidayQuote?.multibuyDiscount || 0;
   const afterDiscount = holidayQuote?.shippingEligibleSpend ?? subtotal;
   const totalAUD     = afterDiscount;
   const remaining    = afterDiscount > FREE_SHIP_THRESHOLD ? 0 : Math.round((FREE_SHIP_THRESHOLD + 0.01 - afterDiscount) * 100) / 100;
@@ -3341,16 +3341,17 @@ function renderCart() {
       : (prod && prod.img)
       ? `<img src="${prod.img}" alt="${item.name}">`
       : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:22px;height:22px"><path d="M7 2v6l-3 8h12l-3-8V2"/><path d="M7 2h6"/><path d="M5 14h10"/></svg>`;
-    const freeUnits = discountAmt > 0 && CheckoutPricing.isMixEligible(item.id) ? Math.floor(item.qty / 2) : 0;
-    const eligible = freeUnits > 0;
+    const regularCount = cart.filter(line => line.id !== 'PL-MIX-10').reduce((sum, line) => sum + line.qty, 0);
+    const rate = item.id === 'PL-MIX-10' ? 0 : CheckoutPricing.getMultibuyRate(regularCount);
+    const eligible = rate > 0;
     const lineSubtotal = item.price * item.qty;
-    const lineTotal = lineSubtotal - freeUnits * item.price;
+    const lineTotal = lineSubtotal * (1 - rate);
     html += `<div class="cart-item">
       <div class="cart-item__img${item.selections ? ' cart-item__img--bundle' : ''}">${imgInner}</div>
       <div class="cart-item__info">
         <div class="cart-item__name">${item.name}</div>
         <div class="cart-item__size">${item.size} · Research Use Only</div>
-        ${eligible ? `<div class="cart-item__saving">${freeUnits} free with holiday BOGO · save ${fmtPrice(lineSubtotal - lineTotal)}</div>` : ''}
+        ${eligible ? `<div class="cart-item__saving">${Math.round(rate * 100)}% quantity discount · save ${fmtPrice(lineSubtotal - lineTotal)}</div>` : ''}
         ${item.selections ? `<div class="mix-bundle-cart-contents">${bundleContentsLabel(item.selections)}</div>` : `<div class="cart-item__controls">
           <button type="button" class="cart-qty-btn" onclick="changeQty(${i},-1)" aria-label="Decrease ${item.name} quantity">−</button>
           <span class="cart-qty-num" aria-label="Quantity ${item.qty}">${item.qty}</span>
@@ -3373,7 +3374,7 @@ function renderCart() {
   const discountRow = document.getElementById('discountRow');
   if (discountAmt > 0) {
     discountRow.style.display = 'flex';
-    document.getElementById('discountBadge').textContent = 'Holiday BOGO';
+    document.getElementById('discountBadge').textContent = 'Quantity discount';
     document.getElementById('discountAmt').textContent = '−' + fmtPrice(discountAmt);
   } else {
     discountRow.style.display = 'none';
@@ -3527,7 +3528,8 @@ function makeCard(p, mini) {
       <div class="product-card__sub">${cardSummary}</div>
       <div class="product-card__price">${hasOptions ? `From ${fmtPrice(lowestPrice)}` : fmtPrice(p.price)}</div>
       <small class="daily-price" title="Listed price divided by 30 days">${hasOptions ? 'From ' : ''}${fmtDailyPrice(hasOptions ? lowestPrice : p.price)}</small>
-      ${p.kind === 'syringes' ? '<div class="bundle-card-note bundle-card-note--packs">10-pack A$10 · 30-pack A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : mini || p.variantListing ? '' : '<div class="bundle-card-note">Bundle &amp; save up to 25%</div>'}
+      ${p.kind === 'syringes' ? '<div class="bundle-card-note bundle-card-note--packs">10-pack A$10 · 30-pack A$25</div>' : options.length > 1 ? '<div class="bundle-card-note">Choose ' + optionSizes + '</div>' : ''}
+      <div class="bundle-card-note">Buy 2, get 3% off · Buy 3+, get 5% off</div>
       ${low ? `<div class="product-card__low-stock">Only ${stock} left</div>` : ''}
       <div class="product-card__actions">
         <button class="product-card__action product-card__action--cart${oos ? ' product-card__action--notify' : ''}" onclick="event.stopPropagation();${oos ? `openRestockAlertById('${p.id}')` : hasOptions ? `viewProduct('${p.id}')` : `addToCart('${p.id}')`}">${oos ? 'Notify me' : p.kind === 'syringes' ? 'Choose pack' : 'Add to cart'}</button>
@@ -3778,20 +3780,20 @@ function renderPdpPackSizes() {
     return `<label class="pdp-size-option"><input type="radio" name="productSize" value="${value}" ${currentProduct.id === product.id ? 'checked' : ''} onchange="viewProduct('${product.id}'${updateHistory})"><span><strong>${product.size}</strong><small>${fmtPrice(product.price)}</small></span></label>`;
   }).join('');
 }
-function holidayProductSaving(qty) { return 0; }
+function productQuantitySaving(qty) { return currentProduct ? currentProduct.price * qty * CheckoutPricing.getMultibuyRate(qty) : 0; }
 function renderPdpBundles() {
   if (!currentProduct) return;
   document.getElementById('pdpBundleTiers').classList.add('pdp-bundle-box__tiers--quantities');
   document.getElementById('pdpBundleTiers').classList.toggle('pdp-bundle-box__tiers--with-mix', currentProduct.kind !== 'syringes');
   const quantityTiers = [1, 2, 3, 5].map(qty => {
     const original = currentProduct.price * qty;
-    const saving = holidayProductSaving(qty);
+    const saving = productQuantitySaving(qty);
     const rate = saving > 0;
     return `<label class="pdp-bundle-option">
       <input type="radio" name="pdpBundle" value="${qty}" ${qty === pdpBundleQuantity ? 'checked' : ''} onchange="pdpBundleQuantity = Number(this.value); updatePdpPurchaseSummary()">
       <span class="pdp-bundle-option__body">
         <strong class="pdp-bundle-option__qty">${qty}</strong>
-        <span class="pdp-bundle-option__discount">${rate ? 'BOGO' : fmtPrice(original)}</span>
+        <span class="pdp-bundle-option__discount">${rate ? `−${Math.round(CheckoutPricing.getMultibuyRate(qty) * 100)}%` : fmtPrice(original)}</span>
         <small class="pdp-bundle-option__saving">${rate ? `Save ${fmtPrice(saving)}` : currentProduct.kind === 'syringes' ? (qty === 1 ? 'pack' : 'packs') : (qty === 1 ? 'One vial' : 'Regular price')}</small>
       </span>
     </label>`;
@@ -3824,7 +3826,7 @@ function updatePdpPurchaseSummary() {
   if (!currentProduct) return;
   const quantity = pdpBundleQuantity;
   const original = currentProduct.price * quantity;
-  const saving = holidayProductSaving(quantity);
+  const saving = productQuantitySaving(quantity);
   const rate = saving > 0;
   const discounted = original - saving;
   const water = pdpAddWater ? PRODUCTS.find(product => product.id === 'PL-014') : null;
@@ -3887,7 +3889,7 @@ function updatePdpMobileCta() {
   button.disabled = false;
   const quantity = pdpBundleQuantity;
   const water = pdpAddWater ? PRODUCTS.find(product => product.id === 'PL-014') : null;
-  const price = currentProduct.price * quantity - holidayProductSaving(quantity) + (water?.price || 0);
+  const price = currentProduct.price * quantity - productQuantitySaving(quantity) + (water?.price || 0);
   button.textContent = `Add ${quantity} to Cart · ${fmtPrice(price)}`;
 }
 function pdpMobileAddToCart() {
